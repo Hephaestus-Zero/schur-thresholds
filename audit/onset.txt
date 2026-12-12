@@ -1,0 +1,3 @@
+925 finite rows passed (3 through 927). All shifts checked at the boundaries.
+Only contact (k, m, maximizing shifts) (92, 79, [22])
+The cutoff is sharp. At m = 389 the exact onset is 466, the shortcut gives 467.

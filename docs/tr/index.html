@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farklı toplanan sayısı belirlenmiş iki renkli Schur sayılarının tam değerleri · Onur Eşer</title>
+<meta name="author" content="Onur Eşer">
+<meta name="description" content="k ≥ m ≥ 3 için ilk zorlayıcı aralığı, Gaiser polinomunun geçerli olduğu ilk k değerini ve toplamdan kaçınan en uzun boyamaları hesaplayın.">
+<link rel="canonical" href="https://hephaestus-zero.github.io/schur-thresholds/tr/">
+<link rel="alternate" hreflang="en" href="https://hephaestus-zero.github.io/schur-thresholds/">
+<link rel="alternate" hreflang="tr" href="https://hephaestus-zero.github.io/schur-thresholds/tr/">
+<link rel="alternate" hreflang="x-default" href="https://hephaestus-zero.github.io/schur-thresholds/">
+<link rel="icon" type="image/svg+xml" href="../assets/sign.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Farklı toplanan sayısı belirlenmiş iki renkli Schur sayılarının tam değerleri">
+<meta property="og:url" content="https://hephaestus-zero.github.io/schur-thresholds/tr/">
+<meta property="og:description" content="k ≥ m ≥ 3 için ilk zorlayıcı aralığı, Gaiser polinomunun geçerli olduğu ilk k değerini ve toplamdan kaçınan en uzun boyamaları hesaplayın.">
+<meta property="og:image" content="https://hephaestus-zero.github.io/schur-thresholds/assets/threshold-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Farklı toplanan sayısı belirlenmiş iki renkli Schur sayılarının tam değerleri · Onur Eşer · S(92, 79) = 298091">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/threshold.js"></script>
+</head>
+<body>
+<header><span class="brand"><img src="../assets/sign.svg" width="34" height="28" alt="">Ramsey teorisi</span>
+<nav aria-label="Dil"><a lang="en" href="../">English</a><a lang="tr" href="./" aria-current="page">Türkçe</a></nav></header>
+<main><article>
+<h1>Farklı toplanan sayısı belirlenmiş iki renkli Schur sayılarının tam değerleri</h1>
+<div class="by"><a href="https://orcid.org/0009-0006-1294-8677" rel="author"><strong class="citation_author">Onur Eşer</strong> <span>ORCID ↗</span></a><span>Bandırma Onyedi Eylül Üniversitesi</span></div>
+<div class="date"><time datetime="2026-12-12">12 Aralık 2026</time> · Ön baskı v1</div>
+<div class="intro">
+<div><h2 class="kicker">Özet</h2><p>Her k ≥ m ≥ 3 için, iki renkle nasıl boyanırsa boyansın k pozitif toplananın ve toplamlarının aynı renkte olduğu bir eşitliği zorlayan en kısa başlangıç aralığını belirliyoruz. Toplananlar tam m farklı değer alıyor. En az m farklı değere izin verildiğinde eşik ve toplamdan kaçınan en uzun boyamalar değişmiyor. Gaiser polinomunun hangi k değerinden itibaren kesin sonuç verdiğini tek kareköklü bir formülle göstererek 6.4 numaralı açık soruyu yanıtlıyoruz. En uzun boyamaların tümünü sınıflandırıyoruz. Sun’ın varsayımının kapsadığı aralıkta yalnızca (k, m) = (92, 79) çiftinde birden fazla uç boyama vardır. Tüm toplananlar farklı olduğunda iki renkli zayıf Schur sayısı asimptotik olarak 9k³/16’ya denktir. Ayrık sonuçların Lean 4 kanıtları da sunuluyor.</p></div>
+<aside aria-label="Dosyalar">
+<a class="paper" href="../paper.pdf">Makaleyi oku<small>PDF ↗</small></a>
+<a href="../queries.pdf">Sorgu algoritması<small>PDF ↗</small></a>
+<a href="https://github.com/Hephaestus-Zero/schur-thresholds/releases/tag/v1">Kanıtlar ve kod<small>v1 ↗</small></a>
+<a download href="../citation.bib">Atıf dosyası<small>BibTeX ↓</small></a>
+</aside></div>
+<section class="highlight">
+<div class="figure" aria-hidden="true"><div><i></i><b></b><i></i></div><div><b></b><i></i><b></b></div><span>1</span><span>298090</span></div>
+<div><h2>(92, 79) için iki boyama</h2>
+<p>S(92, 79) = 298.091. Renklerin yer değiştirmesini aynı boyama sayarsak 1’den 298.090’a kadar toplamdan kaçınan tam iki boyama vardır. Bu çift, <a href="https://github.com/PYCSON/restricted-schur-proofs/blob/v1.3.0/paper/restricted-schur-v1.3.tex#L277-L279">Sun’ın 12. varsayımındaki</a> k ≥ max{m + 1, K(m)} aralığında birden fazla uç boyamaya izin veren tek örnektir.</p>
+<a id="showPair" href="#calculator" hidden>İki boyamayı karşılaştır ↓</a></div>
+</section>
+<h2><span>01</span>Toplam ne zaman kaçınılmaz olur?</h2>
+<p>Toplanan sayısı k ile toplananların aldığı farklı değer sayısı m’yi seçin. Aranan eşitlik <span class="math">x₁ + ⋯ + xₖ = y</span> biçimindedir. Eşitlikteki tüm sayılar aynı renktedir. Örneğin 1 + 1 + 3 + 5 = 10 için k = 4 ve m = 3 olur. 10 dördüncü farklı değerdir. m’yi bulmak için yalnızca sol taraftaki sayılara bakarız.</p>
+<section id="calculator" hidden aria-label="Tam eşik hesaplayıcı">
+<div class="inputs">
+<label>Toplanan sayısı <i>k</i><input id="terms" inputmode="numeric" value="92" autocomplete="off" spellcheck="false" aria-describedby="limit"></label>
+<label>Farklı değer sayısı <i>m</i><input id="distinct" inputmode="numeric" value="79" autocomplete="off" spellcheck="false" aria-describedby="limit"></label>
+</div>
+<div class="presets"><span>Örnekler</span><button type="button" data-pair="4,4">4, 4</button><button type="button" data-pair="8,8">8, 8</button><button type="button" data-pair="19,19">19, 19</button><button type="button" data-pair="20,19">20, 19</button><button type="button" data-pair="21,19">21, 19</button><button type="button" data-pair="92,79">92, 79</button></div>
+<p id="limit">k ≥ m ≥ 3 · Her tamsayı en çok 100 basamaklı olabilir. Hesap tarayıcınızda yapılır.</p>
+<p id="error" role="alert" hidden>En fazla 100 basamaklı ve k ≥ m ≥ 3 koşuluna uyan tamsayılar girin.</p>
+<div id="answer" aria-live="polite">
+<div class="metrics">
+<div><p>Eşik <i>S(k, m)</i></p><output for="terms distinct" id="threshold"></output></div>
+<div><p>Polinom <i>G</i></p><output for="terms distinct" id="base"></output></div>
+<div><p>Başlangıç <i>K(m)</i></p><output for="distinct" id="onset"></output></div>
+</div>
+<p id="status"></p>
+<div class="patterns"><h3>Toplamdan kaçınan en uzun boyamalar</h3>
+<p>Aralık 1 ile <strong id="length"></strong> arasındadır. Renklerin yer değiştirmesi aynı boyama sayılır. Her satır bir boyamadır. Uçlar dahildir. Dar şeritler görünürlük için genişletilmiştir.</p>
+<div id="variants"></div></div>
+</div>
+</section>
+<noscript><p>Hesaplayıcı için JavaScript’i açın. k = 20 ve m = 19 iken eşik 4.181 ve K(19) = 21 olur.</p></noscript>
+<p class="after">(92, 79) için A, Gaiser’ın boyamasıdır. B ise Sun’ın 22 sayılık mavi bir blokla başlayan boyamasıdır. Üç farklı boyama görmek için (4, 4) çiftini deneyin. <a href="../reports/Schur-lab.html">Etkileşimli Schur laboratuvarını aç</a> ↗</p>
+<h2><span>02</span>Polinomun sürekli geçerli olduğu ilk değer</h2>
+<p>Sabit m için Gaiser, yeterince büyük her k değerinde G polinomunun eşiğe eşit olduğunu kanıtladı. <a href="https://arxiv.org/pdf/2608.08789v1#page=12">Açık Soru 6.4</a> bu eşitliğin hangi ilk K(m) değerinden itibaren hep geçerli olduğunu sorar. Örneğin K(19) = 21 iken k = 20 için polinom eşikten 18 eksik sonuç verir.</p>
+<div class="formula"><p>G = k² + (m(m − 1)/2 + 1)k + m(m − 2)</p>
+<p class="defs">K(3) = 3 &nbsp;·&nbsp; K(4) = 4</p>
+<p class="defs">m ≥ 5 &nbsp;·&nbsp; x = m − 3 &nbsp;·&nbsp; C = ⌊126(m + 2)/(m + 17)⌋</p>
+<p>K(m) = max{m + 1, 1 + ⌊(x + √(2x² + C))/2⌋}</p></div>
+<p>Hem ‘tam m’ hem de ‘en az m’ koşulları eşitliğin solundaki farklı değerleri sayar. <a href="https://arxiv.org/abs/2608.08789v1">Gaiser’ın makalesi</a> giriş bölümünde bu anlamı kullanıyor. İlk sürümün 6. bölümündeki bir koşul ise sonucu da sayıyor. Sonuç y her toplanandan büyüktür. Bu nedenle eşitliğin tamamında en az m farklı değer şartı, toplananlar arasında en az m − 1 farklı değer gerektirir.</p>
+<h2><span>03</span>365’te ne değişir?</h2>
+<p>Sekiz farklı toplanan için renklerin yer değiştirmesi dışında tek bir en uzun kaçınan boyama vardır. 1’i ve 44–329 aralığını maviye, 364’e kadar kalan sayıları kırmızıya boyayın. 365 için hangi rengi seçerseniz o renkte bir toplam oluşur.</p>
+<div class="sums"><p class="red"><b>Kırmızı</b>2 + 3 + 4 + 5 + 6 + 7 + 8 + 330 = 365</p>
+<p class="blue"><b>Mavi</b>1 + 44 + 45 + 46 + 47 + 48 + 49 + 85 = 365</p></div>
+<p> <a href="https://doi.org/10.5281/zenodo.24050500">Puyi Sun</a> daha önce tüm toplananların farklı olduğu durumda 365, 505 ve 676 değerlerini, (20, 19) için 4.181 sonucunu, K(3)’ten K(20)’ye kadar kesin değerleri ve K(m) için O(1) hata payıyla asimptotik bir kestirimi verdi. Ayrıca (20, 20) için üç bloklu bir boyamayla 4.770 alt sınırını elde etti. Buradaki formül tüm k ≥ m ≥ 3 çiftlerini kapsıyor ve (20, 20) için aynı üst sınırı veriyor. <a href="https://github.com/PYCSON/restricted-schur-proofs/tree/v1.3.0">Sun’ın kanıt dosyaları</a>.</p>
+<p>k &gt; m iken eşik, G ile Sun’ın üç bloklu boyamalarından elde edilen en iyi alt sınırdan büyük olanıdır. Bu sonuç, <a href="https://github.com/PYCSON/restricted-schur-proofs/blob/v1.3.0/paper/restricted-schur-v1.3.tex#L788-L792">Sun’ın 10. bölümündeki ilk iki soruya</a> belirtilen aralıklarda yanıt verir.</p>
+<p><a href="https://doi.org/10.1007/s11139-023-00760-y">Ahmed, Boza, Revuelta ve Sanz</a> tüm toplananların farklı olduğu durum için önceki alt sınırı ve altı ile yedi toplanan için tam değerleri verdiler. <a href="https://oeis.org/A365190">OEIS A365190</a>.</p>
+<h2><span>04</span>Kanıtlar ve doğrulama</h2>
+<p>Lean 4 dosyaları kesin eşikleri, başlangıç formülünü ve uç boyamaların sınıflandırmasını doğrular. Asimptotik limit ve en kötü durumda Θ(m) renk sorgusu kullanan algoritma ayrı yazılı kanıtlara dayanır. Sorgu sayısı, rengi incelenen farklı konumların sayısıdır.</p>
+<div class="links"><a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/proofs/WeakSchur.lean">Lean kanıtları</a><a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/proofs/WeakSchur/Radical.lean">Başlangıç kanıtı</a><a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/src/restricted.py">Python kodu</a><a href="../queries.pdf">Algoritma notu</a></div>
+<p>Nanoda, seçilen 37 Lean teoremini bağımlılıklarıyla birlikte denetledi. Toplam 7.844 bildirim hatasız geçti. <a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/proofs/WeakSchur/Sun.lean">Teklik kanıtı</a> · <a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/notes/prefix.md">545 boyamasının analizi</a></p>
+<p class="note">Başta OpenAI Codex olmak üzere yapay zekâ araçları sonuçların keşfinde, kanıtların geliştirilmesinde, programların yazılmasında, Lean ile biçimsel kanıtların kurulmasında, hesapların doğrulanmasında ve metinlerin hazırlanmasında merkezi rol oynadı.</p>
+</article></main>
+<footer><a href="https://github.com/Hephaestus-Zero/schur-thresholds">GitHub deposu</a><a href="https://github.com/Hephaestus-Zero/schur-thresholds/releases/tag/v1">Sürüm 1</a><a href="../citation.bib">BibTeX</a></footer>
+</body>
+</html>

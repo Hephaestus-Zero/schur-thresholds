@@ -1,0 +1,19 @@
+546 impossible in colour 0: 134+412, blockers [(1, (197, 215)), (2, (193, 219)), (3, (199, 213)), (4, (206, 206)), (5, (198, 214))]
+546 impossible in colour 1: 210+336, blockers [(0, (168, 168)), (2, (117, 219)), (3, (141, 195)), (4, (129, 207)), (5, (151, 185))]
+546 impossible in colour 2: 208+338, blockers [(0, (168, 170)), (1, (122, 216)), (3, (139, 199)), (4, (129, 209)), (5, (169, 169))]
+546 impossible in colour 3: 218+328, blockers [(0, (160, 168)), (1, (161, 167)), (2, (147, 181)), (4, (145, 183)), (5, (164, 164))]
+546 impossible in colour 4: 206+340, blockers [(0, (170, 170)), (1, (167, 173)), (2, (159, 181)), (3, (165, 175)), (5, (169, 171))]
+546 impossible in colour 5: 194+352, blockers [(0, (176, 176)), (1, (173, 179)), (2, (159, 193)), (3, (175, 177)), (4, (145, 207))]
+545 digits SHA256 71267cc6cd7dc2faa3fb641ea6339fa4936ad3c8876781df8dbe5e9586da4725
+74256 unordered pairs including 272 doubles passed. Precursor and both repairs passed.
+Initial active constraints 4989
+Non-singletons and remaining choices [(211, 769), (124, 471), (64, 346), (51, 326), (49, 323)]
+364 allowed [0] blockers [(1, (149, 215)), (2, (98, 266)), (3, (165, 199)), (4, (163, 201)), (5, (182, 182))]
+367 allowed [1] blockers [(0, (100, 267)), (2, (113, 254)), (3, (141, 226)), (4, (163, 204)), (5, (94, 273))]
+321 allowed [3] blockers [(0, (43, 364)), (1, (46, 367)), (2, (79, 242)), (4, (97, 224)), (5, (71, 250))]
+545 allowed [0, 5] blockers [(1, (191, 354)), (2, (219, 326)), (3, (199, 346)), (4, (206, 339))]
+Remaining pair restrictions [(305, 438, 5), (407, 540, 5), (416, 438, 5), (430, 491, 0), (454, 495, 2), (518, 540, 5)]
+Factors (component size, legal assignments) with multiplicities [((1, 2), 38), ((1, 3), 1), ((2, 3), 2), ((3, 5), 1), ((3, 9), 1)]
+Fixed-prefix completions 333976656936960
+Distances from mirror 2 through 50 first coefficients [(2, 1), (3, 47), (4, 1083), (5, 16308)]
+Independent inclusion-exclusion passed. The closest completion is unique.

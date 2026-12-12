@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.lake/
+*.olean
+*.ilean
+paper/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex*
+.DS_Store

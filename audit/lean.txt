@@ -1,0 +1,555 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean sources SHA256 4868f632f684a434846d847d90e37282d8e3375549d81ebba1c48c6794a5ab18
+Compiled WeakSchur.Basic
+Compiled WeakSchur.Colour
+Compiled WeakSchur.Numbers
+Compiled WeakSchur.Formula
+Compiled WeakSchur.Interval
+Compiled WeakSchur.Lower
+Compiled WeakSchur.Period
+Compiled WeakSchur.Exchange
+Compiled WeakSchur.Consecutive
+Compiled WeakSchur.Translate
+Compiled WeakSchur.Upper
+Compiled WeakSchur.Rigidity
+Compiled WeakSchur.Extremal
+Compiled WeakSchur.Mass
+Compiled WeakSchur.Parabola
+Compiled WeakSchur.Weights
+Compiled WeakSchur.Padded
+Compiled WeakSchur.Overflow
+Compiled WeakSchur.Lift
+Compiled WeakSchur.Early
+Compiled WeakSchur.Far
+Compiled WeakSchur.Mirror
+Compiled WeakSchur.Bridge
+Compiled WeakSchur.Alternation
+Compiled WeakSchur.EvenRun
+Compiled WeakSchur.Restricted
+Compiled WeakSchur.Shifted
+Compiled WeakSchur.Standard
+Compiled WeakSchur.Complete
+Compiled WeakSchur.Tiny
+Compiled WeakSchur.Small
+Compiled WeakSchur.Diagonal
+Compiled WeakSchur.Gaiser
+Compiled WeakSchur.Fast
+Compiled WeakSchur.Lattice
+Compiled WeakSchur.Contact
+Compiled WeakSchur.Radical
+Compiled WeakSchur.Sun
+Compiled WeakSchur
+'WeakSchur.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.compact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.rigid_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.rigid_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.exact_off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.large_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.small_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.gaiser_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.polynomial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.onset_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.twenty_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.twentyone_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.rigid_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Tiny.rigid_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Tiny.rigid_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.fast_onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.onset_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.unique_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.joint_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.radical_onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.simple_onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.sharp_390' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.onset_79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.sun_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.sun_extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.sun_unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakSchur.Repeat.sun_conjecture_12_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export 66493060 bytes SHA256 829a9debfb206adb4942b551700c30ccbf656e57a69b68883cf3c1d84ca071b3
+Lean default kernel accepts the solution
+Lean kernel replay passed
+def WeakSchur.IsThreshold (a a._@._internal._hyg.0 : Int) : Sort 0 :=
+  And (forall (c : Int → Bool), WeakSchur.Hit a a._@._internal._hyg.0 c)
+    (Exists (fun (c : Int → Bool) => forall (n : Int), LT.lt n a._@._internal._hyg.0 → Not (WeakSchur.Hit a n c)))
+
+def WeakSchur.Hit (k N : Int) (c : Int → Bool) : Sort 0 :=
+  Exists
+    (fun (s : Finset Int) =>
+    And (Eq (Nat.cast (Finset.card s)) k)
+      (And (LE.le s (Finset.Icc (OfNat.ofNat 1) N))
+        (And (LE.le (Finset.sum s (fun (b : Int) => b)) N)
+          (forall (x : Int),
+          Membership.mem s x → And (LT.lt x (Finset.sum s (fun (b : Int) => b)))
+            (Eq (c x) (c (Finset.sum s (fun (b : Int) => b))))))))
+
+def WeakSchur.Avoid (c : WeakSchur.Colouring) (a a._@._internal._hyg.0 : Int) : Sort 0 :=
+  forall (d : Bool) (s : WeakSchur.Bag),
+  Eq (WeakSchur.cnt s) a → WeakSchur.Solid c d s → LE.le (WeakSchur.wt s) a._@._internal._hyg.0 → Ne
+    (c (WeakSchur.wt s)) d
+
+def WeakSchur.Solid (c : WeakSchur.Colouring) (d : Bool) (s : WeakSchur.Bag) : Sort 0 :=
+  forall (x : Int), Membership.mem s x → And (LE.le (OfNat.ofNat 1) x) (Eq (c x) d)
+
+def WeakSchur.cnt (s : WeakSchur.Bag) : Int := Nat.cast (Finset.card s)
+
+def WeakSchur.wt (s : WeakSchur.Bag) : Int := Finset.sum s (fun (b : Int) => b)
+
+def WeakSchur.Matches (n : Int) (c f : WeakSchur.Colouring) (x._@.Init.Prelude.18944136._hygCtx._hyg.27 : Bool) :
+  Sort 0 :=
+  forall (x : Int),
+  LE.le (OfNat.ofNat 1) x → LE.le x n → Eq (c x)
+    (ite (Eq (f x) Bool.true) (Bool.not x._@.Init.Prelude.18944136._hygCtx._hyg.27)
+      x._@.Init.Prelude.18944136._hygCtx._hyg.27)
+
+def WeakSchur.blocks (k k : Int) : WeakSchur.Colouring :=
+  fun (x : Int) => Decidable.decide (Or (LE.le x k) (LE.le (WeakSchur.U k k) x))
+
+def WeakSchur.extended (k : Int) : WeakSchur.Colouring :=
+  fun (x : Int) =>
+  Decidable.decide
+    (Or (LE.le x (OfNat.ofNat 1))
+      (And (LE.le (WeakSchur.U k (OfNat.ofNat 1)) x) (LT.lt x (WeakSchur.F k (OfNat.ofNat 1)))))
+
+def WeakSchur.U (m n : Int) : Int := HAdd.hAdd (HAdd.hAdd (WeakSchur.K m) m) (HMul.hMul m n)
+
+def WeakSchur.M (m n : Int) : Int :=
+  HSub.hSub (HMul.hMul m (HSub.hSub (WeakSchur.U m n) (OfNat.ofNat 1))) (WeakSchur.K m)
+
+def WeakSchur.F (m n : Int) : Int :=
+  HAdd.hAdd (HMul.hMul m (HSub.hSub (HMul.hMul (OfNat.ofNat 2) m) (OfNat.ofNat 1)))
+    (HMul.hMul (HSub.hSub (HSub.hSub m (OfNat.ofNat 1)) n)
+      (HAdd.hAdd (WeakSchur.K m) (HMul.hMul (HSub.hSub m (OfNat.ofNat 1)) n)))
+
+def WeakSchur.K (n : Int) : Int := HDiv.hDiv (HMul.hMul n (HSub.hSub n (OfNat.ofNat 1))) (OfNat.ofNat 2)
+
+def WeakSchur.E (n : Int) : Int :=
+  HDiv.hDiv
+    (HAdd.hAdd
+      (HSub.hSub (HAdd.hAdd (HPow.hPow n (OfNat.ofNat 3)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow n (OfNat.ofNat 2))))
+        (HMul.hMul (OfNat.ofNat 5) n)) (OfNat.ofNat 2)) (OfNat.ofNat 2)
+
+def WeakSchur.answer (n : Int) : Int := Max.max (WeakSchur.E n) (WeakSchur.F n (WeakSchur.peak n))
+
+def WeakSchur.peak (n : Int) : Int := HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (OfNat.ofNat 4)
+
+def WeakSchur.Repeat.Threshold (m k n : Int) (x._@.Init.Prelude.18944136._hygCtx._hyg.27 : Bool) : Sort 0 :=
+  And (forall (c : WeakSchur.Colouring), WeakSchur.Repeat.Solution m k n x._@.Init.Prelude.18944136._hygCtx._hyg.27 c)
+    (Exists
+      (fun (c : WeakSchur.Colouring) =>
+      forall (n' : Int),
+      LT.lt n' n → Not (WeakSchur.Repeat.Solution m k n' x._@.Init.Prelude.18944136._hygCtx._hyg.27 c)))
+
+def WeakSchur.Repeat.Solution (m k n : Int) (strict : Bool) (c : WeakSchur.Colouring) : Sort 0 :=
+  Exists
+    (fun (s : Finset Int) =>
+    Exists
+      (fun (f : Int → Int) =>
+      And (LE.le m (WeakSchur.cnt s))
+        (And (Eq strict Bool.true → Eq (WeakSchur.cnt s) m)
+          (And
+            (Eq
+              (Finset.sum s
+                (fun (k._@.Init.Data.Int.Linear.3404556192._hygCtx._hyg.36 : Int) =>
+                f k._@.Init.Data.Int.Linear.3404556192._hygCtx._hyg.36)) k)
+            (And (LE.le (WeakSchur.Repeat.total s f) n)
+              (forall (i : Int),
+              Membership.mem s i → And (LE.le (OfNat.ofNat 1) i)
+                (And (LE.le (OfNat.ofNat 1) (f i))
+                  (And (LT.lt i (WeakSchur.Repeat.total s f)) (Eq (c i) (c (WeakSchur.Repeat.total s f)))))))))))
+
+def WeakSchur.Repeat.total (s : WeakSchur.Bag) (f : Int → Int) : Int :=
+  Finset.sum s (fun (x : Int) => HMul.hMul (f x) x)
+
+def WeakSchur.Repeat.base (m n : Int) : Int :=
+  HAdd.hAdd
+    (HAdd.hAdd (HPow.hPow (HAdd.hAdd m n) (OfNat.ofNat 2))
+      (HMul.hMul (HAdd.hAdd (WeakSchur.K m) (OfNat.ofNat 1)) (HAdd.hAdd m n)))
+    (HMul.hMul m (HSub.hSub m (OfNat.ofNat 2)))
+
+def WeakSchur.Repeat.cap (m m n : Int) : Int :=
+  HAdd.hAdd (HAdd.hAdd (WeakSchur.K m) (HMul.hMul (HSub.hSub m (OfNat.ofNat 1)) n))
+    (HMul.hMul m (HAdd.hAdd n (OfNat.ofNat 1)))
+
+def WeakSchur.Repeat.arc (m m n : Int) : Int :=
+  HAdd.hAdd
+    (HAdd.hAdd (HMul.hMul m (HSub.hSub (HMul.hMul (OfNat.ofNat 2) m) (OfNat.ofNat 1)))
+      (HMul.hMul (HSub.hSub (HSub.hSub m (OfNat.ofNat 1)) n) (WeakSchur.Repeat.cap m m n)))
+    (HMul.hMul m (HAdd.hAdd n (OfNat.ofNat 2)))
+
+def WeakSchur.Repeat.slope (m n : Int) : Int :=
+  HMul.hMul (HSub.hSub m (OfNat.ofNat 1)) (HSub.hSub (HAdd.hAdd m (HMul.hMul (OfNat.ofNat 2) n)) (OfNat.ofNat 2))
+
+def WeakSchur.Repeat.vertex (m n : Int) : Int :=
+  HDiv.hDiv
+    (HAdd.hAdd (WeakSchur.Repeat.slope m n) (HMul.hMul (OfNat.ofNat 2) (HSub.hSub (HAdd.hAdd m n) (OfNat.ofNat 1))))
+    (HMul.hMul (OfNat.ofNat 4) (HSub.hSub (HAdd.hAdd m n) (OfNat.ofNat 1)))
+
+def WeakSchur.Repeat.value (m n : Int) : Int :=
+  Max.max (WeakSchur.Repeat.base m n) (WeakSchur.Repeat.arc m n (WeakSchur.Repeat.vertex m n))
+
+def WeakSchur.Repeat.failures (m : Int) : Finset Int :=
+  Finset.filter (fun (r : Int) => LT.lt (WeakSchur.Repeat.base m r) (WeakSchur.Repeat.value m r))
+    (Finset.Icc (OfNat.ofNat 1) (HSub.hSub m (OfNat.ofNat 1)))
+
+def WeakSchur.Repeat.onset (n : Int) : Int :=
+  ite (LE.le n (OfNat.ofNat 4)) n
+    (HAdd.hAdd (HAdd.hAdd n (OfNat.ofNat 1)) (WeakSchur.cnt (WeakSchur.Repeat.failures n)))
+
+def WeakSchur.Repeat.standard (k k : Int) : WeakSchur.Colouring :=
+  fun (x : Int) =>
+  Decidable.decide
+    (And (LE.le (WeakSchur.Repeat.start k k (OfNat.ofNat 0)) x)
+      (LT.lt x (HAdd.hAdd (HMul.hMul (HAdd.hAdd k k) (WeakSchur.Repeat.start k k (OfNat.ofNat 0))) (WeakSchur.K k))))
+
+def WeakSchur.Repeat.shifted (m k k : Int) : WeakSchur.Colouring :=
+  fun (x : Int) => Decidable.decide (Or (LE.le x k) (LE.le (WeakSchur.Repeat.start m k k) x))
+
+def WeakSchur.Repeat.start (m m n : Int) : Int :=
+  HAdd.hAdd (WeakSchur.K m) (HMul.hMul (HAdd.hAdd m m) (HAdd.hAdd n (OfNat.ofNat 1)))
+
+def WeakSchur.Tiny.word3 :
+  WeakSchur.Colouring :=
+  fun (i : Int) => Decidable.decide (And (LE.le (OfNat.ofNat 6) i) (LE.le i (OfNat.ofNat 20)))
+
+def WeakSchur.Tiny.word4A :
+  WeakSchur.Colouring :=
+  fun (i : Int) => Decidable.decide (And (LE.le (OfNat.ofNat 10) i) (LE.le i (OfNat.ofNat 45)))
+
+def WeakSchur.Tiny.word4B :
+  WeakSchur.Colouring :=
+  fun (i : Int) =>
+  Decidable.decide (Or (Eq i (OfNat.ofNat 2)) (And (LE.le (OfNat.ofNat 13) i) (LE.le i (OfNat.ofNat 43))))
+
+def WeakSchur.Tiny.word4C :
+  WeakSchur.Colouring :=
+  fun (i : Int) =>
+  Decidable.decide (Or (And (LE.le (OfNat.ofNat 2) i) (LE.le i (OfNat.ofNat 12))) (LE.le (OfNat.ofNat 43) i))
+
+def WeakSchur.Repeat.candidate (m n : Int) : Int :=
+  Max.max (HAdd.hAdd m (OfNat.ofNat 1))
+    (HAdd.hAdd (HDiv.hDiv (HSub.hSub (HAdd.hAdd n m) (OfNat.ofNat 3)) (OfNat.ofNat 2)) (OfNat.ofNat 1))
+
+def WeakSchur.Repeat.quick (m n : Int) : Int :=
+  let k : Int := WeakSchur.Repeat.candidate m n;
+  ite
+    (LT.lt (WeakSchur.Repeat.base m (HSub.hSub k m))
+      (WeakSchur.Repeat.arc m (HSub.hSub k m) (WeakSchur.Repeat.vertex m (HSub.hSub k m))))
+    (HAdd.hAdd k (OfNat.ofNat 1)) k
+
+def WeakSchur.Repeat.margin (m n : Int) : Int := WeakSchur.Repeat.delta m n (WeakSchur.Repeat.vertex m n)
+
+def WeakSchur.Repeat.normGap (m n : Int) : Int :=
+  HSub.hSub (HPow.hPow (HAdd.hAdd (HAdd.hAdd m (HMul.hMul (OfNat.ofNat 2) n)) (OfNat.ofNat 3)) (OfNat.ofNat 2))
+    (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub m (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+
+def WeakSchur.Repeat.cutoff (n : Int) : Int :=
+  HDiv.hDiv (HMul.hMul (OfNat.ofNat 126) (HAdd.hAdd n (OfNat.ofNat 2))) (HAdd.hAdd n (OfNat.ofNat 17))
+
+theorem WeakSchur.exact_formula (k : Int) (hk : LE.le (OfNat.ofNat 5) k) :
+  WeakSchur.IsThreshold k
+    (Max.max
+      (HDiv.hDiv
+        (HAdd.hAdd
+          (HSub.hSub (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 3)) (HMul.hMul (OfNat.ofNat 4) (HPow.hPow k (OfNat.ofNat 2))))
+            (HMul.hMul (OfNat.ofNat 5) k)) (OfNat.ofNat 2)) (OfNat.ofNat 2))
+      (HAdd.hAdd (HMul.hMul k (HSub.hSub (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)))
+        (HMul.hMul (HSub.hSub (HSub.hSub k (OfNat.ofNat 1)) (HDiv.hDiv (HSub.hSub k (OfNat.ofNat 1)) (OfNat.ofNat 4)))
+          (HAdd.hAdd (HDiv.hDiv (HMul.hMul k (HSub.hSub k (OfNat.ofNat 1))) (OfNat.ofNat 2))
+            (HMul.hMul (HSub.hSub k (OfNat.ofNat 1)) (HDiv.hDiv (HSub.hSub k (OfNat.ofNat 1)) (OfNat.ofNat 4))))))) :=
+  _
+
+theorem WeakSchur.compact_formula (k : Int) (hk : LE.le (OfNat.ofNat 5) k) :
+  WeakSchur.IsThreshold k
+    (HAdd.hAdd (OfNat.ofNat 1)
+      (HDiv.hDiv
+        (HMul.hMul (HSub.hSub k (OfNat.ofNat 1))
+          (HAdd.hAdd (HMul.hMul k (HAdd.hAdd k (OfNat.ofNat 5)))
+            (Max.max (OfNat.ofNat 0)
+              (HSub.hSub (HDiv.hDiv (HPow.hPow (HSub.hSub k (OfNat.ofNat 10)) (OfNat.ofNat 2)) (OfNat.ofNat 8))
+                (OfNat.ofNat 10))))) (OfNat.ofNat 2))) :=
+  _
+
+theorem WeakSchur.extremal_iff (k : Int) (hk : LE.le (OfNat.ofNat 5) k) (c : WeakSchur.Colouring) :
+  Iff (WeakSchur.Avoid c k (HSub.hSub (WeakSchur.answer k) (OfNat.ofNat 1)))
+    (Exists
+      (fun (d : Bool) =>
+      Or
+        (And (LE.le k (OfNat.ofNat 19))
+          (WeakSchur.Matches (HSub.hSub (WeakSchur.answer k) (OfNat.ofNat 1)) c (WeakSchur.extended k) d))
+        (Exists
+          (fun (t : Int) =>
+          And (LE.le (OfNat.ofNat 19) k)
+            (And (LE.le (HSub.hSub k (OfNat.ofNat 4)) (HMul.hMul (OfNat.ofNat 4) t))
+              (And (LE.le (HMul.hMul (OfNat.ofNat 4) t) k)
+                (WeakSchur.Matches (HSub.hSub (WeakSchur.answer k) (OfNat.ofNat 1)) c (WeakSchur.blocks k t) d))))))) :=
+  _
+
+theorem WeakSchur.rigid_eight (c : WeakSchur.Colouring) :
+  Iff (WeakSchur.Avoid c (OfNat.ofNat 8) (OfNat.ofNat 364))
+    (Exists (fun (d : Bool) => WeakSchur.Matches (OfNat.ofNat 364) c (WeakSchur.extended (OfNat.ofNat 8)) d)) :=
+  _
+
+theorem WeakSchur.rigid_twenty (c : WeakSchur.Colouring) :
+  Iff (WeakSchur.Avoid c (OfNat.ofNat 20) (OfNat.ofNat 4769))
+    (Exists
+      (fun (d : Bool) =>
+      Or (WeakSchur.Matches (OfNat.ofNat 4769) c (WeakSchur.blocks (OfNat.ofNat 20) (OfNat.ofNat 4)) d)
+        (WeakSchur.Matches (OfNat.ofNat 4769) c (WeakSchur.blocks (OfNat.ofNat 20) (OfNat.ofNat 5)) d))) :=
+  _
+
+theorem WeakSchur.five : WeakSchur.IsThreshold (OfNat.ofNat 5) (OfNat.ofNat 101) := _
+
+theorem WeakSchur.six : WeakSchur.IsThreshold (OfNat.ofNat 6) (OfNat.ofNat 166) := _
+
+theorem WeakSchur.seven : WeakSchur.IsThreshold (OfNat.ofNat 7) (OfNat.ofNat 253) := _
+
+theorem WeakSchur.eight : WeakSchur.IsThreshold (OfNat.ofNat 8) (OfNat.ofNat 365) := _
+
+theorem WeakSchur.nine : WeakSchur.IsThreshold (OfNat.ofNat 9) (OfNat.ofNat 505) := _
+
+theorem WeakSchur.ten : WeakSchur.IsThreshold (OfNat.ofNat 10) (OfNat.ofNat 676) := _
+
+theorem WeakSchur.nineteen : WeakSchur.IsThreshold (OfNat.ofNat 19) (OfNat.ofNat 4105) := _
+
+theorem WeakSchur.twenty : WeakSchur.IsThreshold (OfNat.ofNat 20) (OfNat.ofNat 4770) := _
+
+theorem WeakSchur.Repeat.exact_off_diagonal (m k : Int) (hm : LE.le (OfNat.ofNat 3) m) (hk : LT.lt m k)
+  (strict : Bool) :
+  WeakSchur.Repeat.Threshold m k (WeakSchur.Repeat.value m (HSub.hSub k m)) strict :=
+  _
+
+theorem WeakSchur.Repeat.large_diagonal :
+  forall {m : Int},
+  LE.le (OfNat.ofNat 5) m → (forall (strict : Bool),
+  WeakSchur.Repeat.Threshold m m (WeakSchur.answer m) strict) :=
+  _
+
+theorem WeakSchur.Repeat.small_diagonal :
+  forall {m : Int},
+  LE.le (OfNat.ofNat 3) m → LE.le m (OfNat.ofNat 4) → (forall (strict : Bool),
+  WeakSchur.Repeat.Threshold m m (WeakSchur.Repeat.base m (OfNat.ofNat 0)) strict) :=
+  _
+
+theorem WeakSchur.Repeat.gaiser_6_4 (m : Int) (hm : LE.le (OfNat.ofNat 3) m) (strict : Bool) :
+  And (LE.le m (WeakSchur.Repeat.onset m))
+    (And
+      (forall (k : Int),
+      LE.le (WeakSchur.Repeat.onset m) k → WeakSchur.Repeat.Threshold m k
+        (HAdd.hAdd (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) (HMul.hMul (HAdd.hAdd (WeakSchur.K m) (OfNat.ofNat 1)) k))
+          (HMul.hMul m (HSub.hSub m (OfNat.ofNat 2)))) strict)
+      (forall (L : Int),
+      LE.le m L → (forall (k : Int),
+        LE.le L k → WeakSchur.Repeat.Threshold m k
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) (HMul.hMul (HAdd.hAdd (WeakSchur.K m) (OfNat.ofNat 1)) k))
+            (HMul.hMul m (HSub.hSub m (OfNat.ofNat 2)))) strict) →
+      LE.le (WeakSchur.Repeat.onset m) L)) :=
+  _
+
+theorem WeakSchur.Repeat.polynomial_iff (m k : Int) (hm : LE.le (OfNat.ofNat 3) m) (hk : LE.le m k) (strict : Bool) :
+  Iff
+    (WeakSchur.Repeat.Threshold m k
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) (HMul.hMul (HAdd.hAdd (WeakSchur.K m) (OfNat.ofNat 1)) k))
+        (HMul.hMul m (HSub.hSub m (OfNat.ofNat 2)))) strict) (LE.le (WeakSchur.Repeat.onset m) k) :=
+  _
+
+theorem WeakSchur.Repeat.onset_19 : Eq (WeakSchur.Repeat.onset (OfNat.ofNat 19)) (OfNat.ofNat 21) := _
+
+theorem WeakSchur.Repeat.twenty_nineteen (strict : Bool) :
+  WeakSchur.Repeat.Threshold (OfNat.ofNat 19) (OfNat.ofNat 20) (OfNat.ofNat 4181) strict :=
+  _
+
+theorem WeakSchur.Repeat.twentyone_nineteen (strict : Bool) :
+  WeakSchur.Repeat.Threshold (OfNat.ofNat 19) (OfNat.ofNat 21) (OfNat.ofNat 4376) strict :=
+  _
+
+theorem WeakSchur.Repeat.extremal_iff (m k : Int) (hm : LE.le (OfNat.ofNat 3) m) (hk : LT.lt m k) (strict : Bool)
+  (c : WeakSchur.Colouring) :
+  let r : Int := HSub.hSub k m;
+  let N : Int := WeakSchur.Repeat.value m r;
+  Iff (Not (WeakSchur.Repeat.Solution m k (HSub.hSub N (OfNat.ofNat 1)) strict c))
+    (Exists
+      (fun (d : Bool) =>
+      Or
+        (And (Eq (WeakSchur.Repeat.base m r) N)
+          (WeakSchur.Matches (HSub.hSub N (OfNat.ofNat 1)) c (WeakSchur.Repeat.standard m r) d))
+        (Exists
+          (fun (t : Int) =>
+          And (LE.le (OfNat.ofNat 1) t)
+            (And (LT.lt t m)
+              (And (Eq (WeakSchur.Repeat.arc m r t) N)
+                (WeakSchur.Matches (HSub.hSub N (OfNat.ofNat 1)) c (WeakSchur.Repeat.shifted m r t) d))))))) :=
+  _
+
+theorem WeakSchur.Repeat.rigid_nineteen (strict : Bool) (c : WeakSchur.Colouring) :
+  Iff (Not (WeakSchur.Repeat.Solution (OfNat.ofNat 19) (OfNat.ofNat 20) (OfNat.ofNat 4180) strict c))
+    (Exists
+      (fun (d : Bool) =>
+      Or
+        (WeakSchur.Matches (OfNat.ofNat 4180) c
+          (WeakSchur.Repeat.shifted (OfNat.ofNat 19) (OfNat.ofNat 1) (OfNat.ofNat 4)) d)
+        (WeakSchur.Matches (OfNat.ofNat 4180) c
+          (WeakSchur.Repeat.shifted (OfNat.ofNat 19) (OfNat.ofNat 1) (OfNat.ofNat 5)) d))) :=
+  _
+
+theorem WeakSchur.Tiny.rigid_three (c : WeakSchur.Colouring) :
+  Iff (WeakSchur.Avoid c (OfNat.ofNat 3) (OfNat.ofNat 23))
+    (Exists (fun (d : Bool) => WeakSchur.Matches (OfNat.ofNat 23) c WeakSchur.Tiny.word3 d)) :=
+  _
+
+theorem WeakSchur.Tiny.rigid_four (c : WeakSchur.Colouring) :
+  Iff (WeakSchur.Avoid c (OfNat.ofNat 4) (OfNat.ofNat 51))
+    (Exists
+      (fun (d : Bool) =>
+      Or (WeakSchur.Matches (OfNat.ofNat 51) c WeakSchur.Tiny.word4A d)
+        (Or (WeakSchur.Matches (OfNat.ofNat 51) c WeakSchur.Tiny.word4B d)
+          (WeakSchur.Matches (OfNat.ofNat 51) c WeakSchur.Tiny.word4C d)))) :=
+  _
+
+theorem WeakSchur.Repeat.fast_onset (m z : Int) (hm : LE.le (OfNat.ofNat 5) m) (hz : LE.le (OfNat.ofNat 0) z)
+  (lo :
+    LE.le (HPow.hPow z (OfNat.ofNat 2))
+      (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub m (OfNat.ofNat 3)) (OfNat.ofNat 2))))
+  (hi :
+    LT.lt (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub m (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+      (HPow.hPow (HAdd.hAdd z (OfNat.ofNat 1)) (OfNat.ofNat 2))) :
+  Eq (WeakSchur.Repeat.onset m) (WeakSchur.Repeat.quick m z) :=
+  _
+
+theorem WeakSchur.Repeat.onset_million : Eq (WeakSchur.Repeat.onset (OfNat.ofNat 1000000)) (OfNat.ofNat 1207104) := _
+
+theorem WeakSchur.Repeat.unique_contact (m k : Int) (hm : LE.le (OfNat.ofNat 3) m) (hk : LT.lt m k) :
+  Iff
+    (Eq (WeakSchur.Repeat.arc m (HSub.hSub k m) (WeakSchur.Repeat.vertex m (HSub.hSub k m)))
+      (WeakSchur.Repeat.base m (HSub.hSub k m))) (And (Eq m (OfNat.ofNat 79)) (Eq k (OfNat.ofNat 92))) :=
+  _
+
+theorem WeakSchur.Repeat.joint_optimum (m k t : Int) (hm : LE.le (OfNat.ofNat 3) m) (hk : LT.lt m k) :
+  Iff
+    (And (Eq (WeakSchur.Repeat.base m (HSub.hSub k m)) (WeakSchur.Repeat.value m (HSub.hSub k m)))
+      (Eq (WeakSchur.Repeat.arc m (HSub.hSub k m) t) (WeakSchur.Repeat.value m (HSub.hSub k m))))
+    (And (Eq m (OfNat.ofNat 79)) (And (Eq k (OfNat.ofNat 92)) (Eq t (OfNat.ofNat 22)))) :=
+  _
+
+theorem WeakSchur.Repeat.radical_onset (m z : Int) (hm : LE.le (OfNat.ofNat 5) m) (hz : LE.le (OfNat.ofNat 0) z)
+  (lo :
+    LE.le (HPow.hPow z (OfNat.ofNat 2))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub m (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+        (HDiv.hDiv (HMul.hMul (OfNat.ofNat 126) (HAdd.hAdd m (OfNat.ofNat 2))) (HAdd.hAdd m (OfNat.ofNat 17)))))
+  (hi :
+    LT.lt
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub m (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+        (HDiv.hDiv (HMul.hMul (OfNat.ofNat 126) (HAdd.hAdd m (OfNat.ofNat 2))) (HAdd.hAdd m (OfNat.ofNat 17))))
+      (HPow.hPow (HAdd.hAdd z (OfNat.ofNat 1)) (OfNat.ofNat 2))) :
+  Eq (WeakSchur.Repeat.onset m)
+    (Max.max (HAdd.hAdd m (OfNat.ofNat 1))
+      (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HAdd.hAdd (HSub.hSub m (OfNat.ofNat 3)) z) (OfNat.ofNat 2)))) :=
+  _
+
+theorem WeakSchur.Repeat.simple_onset (m z : Int) (hm : LE.le (OfNat.ofNat 390) m) (hz : LE.le (OfNat.ofNat 0) z)
+  (lo :
+    LE.le (HPow.hPow z (OfNat.ofNat 2))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub m (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+        (OfNat.ofNat 124)))
+  (hi :
+    LT.lt
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub m (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+        (OfNat.ofNat 124)) (HPow.hPow (HAdd.hAdd z (OfNat.ofNat 1)) (OfNat.ofNat 2))) :
+  Eq (WeakSchur.Repeat.onset m)
+    (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (HAdd.hAdd (HSub.hSub m (OfNat.ofNat 3)) z) (OfNat.ofNat 2))) :=
+  _
+
+theorem WeakSchur.Repeat.sharp_390 :
+  And (Eq (WeakSchur.Repeat.onset (OfNat.ofNat 389)) (OfNat.ofNat 466))
+    (And
+      (LE.le (HPow.hPow (OfNat.ofNat 546) (OfNat.ofNat 2))
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub (OfNat.ofNat 389) (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+          (OfNat.ofNat 124)))
+      (And
+        (LT.lt
+          (HAdd.hAdd
+            (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (HSub.hSub (OfNat.ofNat 389) (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+            (OfNat.ofNat 124)) (HPow.hPow (OfNat.ofNat 547) (OfNat.ofNat 2)))
+        (Ne
+          (HAdd.hAdd (OfNat.ofNat 1)
+            (HDiv.hDiv (HAdd.hAdd (HSub.hSub (OfNat.ofNat 389) (OfNat.ofNat 3)) (OfNat.ofNat 546)) (OfNat.ofNat 2)))
+          (OfNat.ofNat 466)))) :=
+  _
+
+theorem WeakSchur.Repeat.onset_79 : Eq (WeakSchur.Repeat.onset (OfNat.ofNat 79)) (OfNat.ofNat 92) := _
+
+theorem WeakSchur.Repeat.sun_counterexample (strict : Bool) :
+  And (Eq (WeakSchur.Repeat.onset (OfNat.ofNat 79)) (OfNat.ofNat 92))
+    (And (Eq (WeakSchur.Repeat.base (OfNat.ofNat 79) (OfNat.ofNat 13)) (OfNat.ofNat 298091))
+      (And (WeakSchur.Repeat.Threshold (OfNat.ofNat 79) (OfNat.ofNat 92) (OfNat.ofNat 298091) strict)
+        (And
+          (Not
+            (WeakSchur.Repeat.Solution (OfNat.ofNat 79) (OfNat.ofNat 92) (OfNat.ofNat 298090) strict
+              (WeakSchur.Repeat.standard (OfNat.ofNat 79) (OfNat.ofNat 13))))
+          (And
+            (Not
+              (WeakSchur.Repeat.Solution (OfNat.ofNat 79) (OfNat.ofNat 92) (OfNat.ofNat 298090) strict
+                (WeakSchur.Repeat.shifted (OfNat.ofNat 79) (OfNat.ofNat 13) (OfNat.ofNat 22))))
+            (forall (d : Bool),
+            Not
+              (WeakSchur.Matches (OfNat.ofNat 298090)
+                (WeakSchur.Repeat.shifted (OfNat.ofNat 79) (OfNat.ofNat 13) (OfNat.ofNat 22))
+                (WeakSchur.Repeat.standard (OfNat.ofNat 79) (OfNat.ofNat 13)) d)))))) :=
+  _
+
+theorem WeakSchur.Repeat.sun_extremal_iff (m k : Int) (hm : LE.le (OfNat.ofNat 3) m)
+  (hk : LE.le (Max.max (HAdd.hAdd m (OfNat.ofNat 1)) (WeakSchur.Repeat.onset m)) k) (strict : Bool)
+  (c : WeakSchur.Colouring) :
+  let r : Int := HSub.hSub k m;
+  let n : Int := HSub.hSub (WeakSchur.Repeat.base m r) (OfNat.ofNat 1);
+  Iff (Not (WeakSchur.Repeat.Solution m k n strict c))
+    (Exists
+      (fun (d : Bool) =>
+      Or (WeakSchur.Matches n c (WeakSchur.Repeat.standard m r) d)
+        (And (Eq m (OfNat.ofNat 79))
+          (And (Eq k (OfNat.ofNat 92)) (WeakSchur.Matches n c (WeakSchur.Repeat.shifted m r (OfNat.ofNat 22)) d))))) :=
+  _
+
+theorem WeakSchur.Repeat.sun_unique_iff (m k : Int) (hm : LE.le (OfNat.ofNat 3) m)
+  (hk : LE.le (Max.max (HAdd.hAdd m (OfNat.ofNat 1)) (WeakSchur.Repeat.onset m)) k) (strict : Bool) :
+  let r : Int := HSub.hSub k m;
+  let n : Int := HSub.hSub (WeakSchur.Repeat.base m r) (OfNat.ofNat 1);
+  Iff
+    (forall (c : WeakSchur.Colouring),
+    Not (WeakSchur.Repeat.Solution m k n strict c) → Exists
+      (fun (d : Bool) => WeakSchur.Matches n c (WeakSchur.Repeat.standard m r) d))
+    (Not (And (Eq m (OfNat.ofNat 79)) (Eq k (OfNat.ofNat 92)))) :=
+  _
+
+theorem WeakSchur.Repeat.sun_conjecture_12_false (strict : Bool) :
+  Not
+    (forall (m k : Int),
+    LE.le (OfNat.ofNat 3) m → LE.le (Max.max (HAdd.hAdd m (OfNat.ofNat 1)) (WeakSchur.Repeat.onset m)) k →
+    (forall (c : WeakSchur.Colouring),
+    Not
+        (WeakSchur.Repeat.Solution m k (HSub.hSub (WeakSchur.Repeat.base m (HSub.hSub k m)) (OfNat.ofNat 1)) strict
+          c) →
+    Exists
+      (fun (d : Bool) =>
+      WeakSchur.Matches (HSub.hSub (WeakSchur.Repeat.base m (HSub.hSub k m)) (OfNat.ofNat 1)) c
+        (WeakSchur.Repeat.standard m (HSub.hSub k m)) d))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7844 declarations with no errors
+Written and round-tripped weak-schur.ndjson.gz

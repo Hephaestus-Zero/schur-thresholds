@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schur • Son sayının rengi</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --ink:var(--foreground,light-dark(#162b38,#eaf1fd));
+  --sub:color-mix(in srgb,var(--ink) 50%,var(--muted-foreground,light-dark(#536675,#aab9c9)));
+  --rule:var(--border,light-dark(#dae1e6,#454d59));
+  --wash:var(--secondary,light-dark(#f2f5f7,#242d37));
+  --R:light-dark(#b63729,#ff8972);--B:light-dark(#185bbc,#78b6ff);
+  --T:light-dark(#006b61,#59d8bc);
+  --radius2:var(--radius,12px)
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 var(--font-sans, system-ui,sans-serif);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:840px;margin:auto}
+h2,p{margin:0}
+h2{font:600 clamp(22px,3.5vw,28px)/1.13 Georgia,"Noto Serif",serif;letter-spacing:-.025em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--rule);border-radius:var(--radius2);background:transparent;font-weight:600;min-height:35px;padding:6px 12px;transition:background .12s}
+button:hover{background:var(--wash)}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--T) 10%,transparent);border-color:var(--T);color:var(--T)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ring,var(--T));outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+nav button{font-size:16px;line-height:1.18;text-align:left;padding:10px 11px}
+nav small{display:block;margin-top:3px;font-size:11px;font-weight:500;line-height:1.2}
+section{padding-top:20px}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.intro{margin-top:7px;color:var(--sub);font-size:13px}
+.toggle{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.toggle button{font-size:12px;padding:5px 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.legend{margin:10px 0 0;display:flex;gap:7px 16px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.label{font-size:12px;font-weight:700;letter-spacing:.005em}
+.R{color:var(--R)}.B{color:var(--B)}.T{color:var(--T)}
+.mark{display:inline-block;background:currentColor;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.B .mark{border-radius:50%}
+canvas{display:block;width:100%;height:142px;touch-action:pan-y}
+.figure{margin:15px 0 10px}
+.caption{font-size:11.5px;color:var(--sub);margin-top:5px}
+.choice{display:flex;gap:7px;align-items:center;margin:15px 0 12px;border-top:1px solid var(--rule);padding-top:14px;flex-wrap:wrap}
+.choice button{color:var(--cc);border-color:color-mix(in srgb,var(--cc) 55%,transparent);min-width:80px}
+.choice .R{--cc:var(--R)}.choice .B{--cc:var(--B)}
+.choice button[aria-pressed=true]{background:var(--cc);color:var(--background,light-dark(white,#161b23));border-color:var(--cc)}
+.choice strong{margin-right:auto}
+.box{background:var(--wash);border-radius:var(--radius2);padding:16px}
+.math{font-family:Georgia,"Noto Serif",serif;font-size:clamp(18px,3.35vw,24px);font-weight:600;line-height:1.38;letter-spacing:-.01em}
+.math span{white-space:nowrap}
+.why{font-size:12.5px;margin-top:5px}
+.note{color:var(--sub);font-size:12.5px;line-height:1.5;margin-top:13px}
+.note b{color:var(--ink)}
+[hidden]{display:none!important}
+#actions{gap:6px;margin:12px 0}
+#actions button{font-size:12px;flex:1;white-space:nowrap;padding-inline:6px}
+#scale{font-size:11px;min-height:16px}
+#track{display:flex;align-items:end;gap:3px;border-bottom:1px solid var(--rule);height:90px;padding-bottom:1px;margin-top:22px}
+#track div{flex:1;background:var(--T);border-radius:3px 3px 0 0;min-height:2px}
+#track .flat{background:var(--sub)}
+.ticks span:nth-child(1){grid-column:1/3;text-align:left}.ticks span:nth-child(2){grid-column:5}.ticks span:nth-child(3){grid-column:8}.ticks span:nth-child(4){grid-column:11}.ticks span:nth-child(5){grid-column:14}
+#track div{position:relative}
+#track div[data-tag]::after{content:attr(data-tag);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-weight:700;font-size:11px;color:var(--T)}
+#track div:last-child::after{left:auto;right:0;transform:none}
+.ticks{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;text-align:center;font-size:11px;color:var(--sub);margin-top:4px}
+.calc{display:flex;align-items:end;gap:8px;margin:18px 0 14px}
+.calc label{flex:1;min-width:0;font-size:12px;font-weight:600}
+input{display:block;background:transparent;border:1px solid var(--rule);padding:8px 10px;width:100%;border-radius:var(--radius2);margin-top:4px;font-size:17px}
+.calc button{min-height:42px}
+#calcBox p{overflow-wrap:anywhere}
+#calcBox .math{font-size:20px;letter-spacing:0}
+#barTitle{margin-top:18px}
+#repaired{font-size:13px}
+@media(max-width:510px){
+nav{gap:4px}nav button{padding:8px 1px;text-align:center;font-size:14px}nav small{font-size:10px}
+section{padding-top:16px}.header{align-items:start;flex-direction:column;gap:8px}
+.choice strong{width:100%}.choice button{flex:1}.toggle button{min-height:32px}
+.row{gap:6px 10px}.legend{gap:6px 12px}#actions{display:grid;grid-template-columns:1fr 1fr}
+canvas{height:128px}.calc label{font-size:11px}.calc button{font-size:12px;padding:5px 7px}.box{padding:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<span hidden class="R" id="swR"></span><span hidden class="B" id="swB"></span>
+<nav aria-label="Örnek seç">
+<button data-show="mirror" aria-pressed="false">545<small>Ayna</small></button>
+<button data-show="eight" aria-pressed="true">365<small>8 farklı</small></button>
+<button data-show="repeat" aria-pressed="false">4.181<small>19 + 1</small></button>
+<button data-show="twenty" aria-pressed="false">4.770<small>20 farklı</small></button>
+<button data-show="calc" aria-pressed="false">K(m)<small>Hesapla</small></button>
+</nav>
+<section id="experiment">
+<div class="header">
+<h2 id="heading">365 hangi renk olsun?</h2>
+<div class="toggle" id="twins" role="group" aria-label="İlk mavi blok" hidden>
+<button id="t4" aria-pressed="false">4 mavi</button><button id="t5" aria-pressed="true">5 mavi</button>
+</div>
+</div>
+<p class="intro" id="intro"></p>
+<div class="figure">
+<canvas id="points" role="img" aria-label="Sayıların renkleri"></canvas>
+<div class="caption" id="scale"></div>
+<div class="legend" id="legend"></div>
+</div>
+<div id="last" class="choice" role="group" aria-label="Son sayının rengi">
+<strong id="question">Son noktayı boya</strong>
+<button id="red" class="R" aria-pressed="true">Kırmızı</button><button id="blue" class="B" aria-pressed="false">Mavi</button>
+</div>
+<div class="row" id="actions" role="group" aria-label="Yansımanın düzeltme adımı" hidden>
+<button data-step="0">Yansıt</button><button data-step="1">364’ü değiştir</button><button data-step="2">321’i değiştir</button><button data-step="3">Yayımlanan</button>
+</div>
+<div class="box" aria-live="polite"><p class="math" id="equation"></p><p class="why" id="why"></p></div>
+<p class="note" id="note"></p>
+</section>
+<section hidden id="calculator">
+<h2>Polinom ilk ne zaman tutuyor?</h2>
+<p class="intro">k terimde tam m farklı değer kullan. G = k² + (m(m−1)/2 + 1)k + m(m−2) formülü hangi k değerinden itibaren hep doğru?</p>
+<form class="calc" id="inputForm">
+<label>Toplanan sayısı k<input id="kk" inputmode="numeric" value="20" maxlength="35"></label>
+<label>Farklı değer m<input id="mm" inputmode="numeric" value="19" maxlength="35"></label>
+<button>Hesapla</button></form>
+<div class="box" id="calcBox" aria-live="polite"></div>
+<p class="label" id="barTitle">Hepsi farklıyken 2023 alt sınırına eklenen miktar</p>
+<div id="track" role="img" aria-label="15’ten 19’a kadar sıfır, 20’de 19, 28’de 405"></div>
+<div class="ticks"><span>k = 15</span><span>19</span><span>22</span><span>25</span><span>28</span></div>
+<p class="note"><b>k = m = 19’da iki yapı eşit.</b> 20’den başlayarak baştaki mavi aralığı uzatmak daha yüksek bir eşik veriyor. K(m) hesabı tek karekök kullanıyor. İki farklı ailenin buluştuğu örneği görmek için k = 92 ve m = 79 gir.</p>
+</section>
+</main>
+<script>
+"use strict";
+const word="51040305051401525252050505051403515401452503211244525232451503414354545045251323215451523042351342105051301025452320205051301535451050505030301545201050501030201545331050541130351525435053541125351533435454424135351143225354030135250103535152240535350102535103040502040153535104020504030153520105353504225153530105253103345352234115353142445453433515352114535053402515303114505013354510203010505010254510303050505015453510315050202325452010315050124315324032515451232315254054545341430515423252544211230525410451530415050505025252510415050304010";
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("tr-TR");
+const seq=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const range=(a,b)=>a===b?fmt(a):fmt(a)+"–"+fmt(b);
+const data={
+ eight:{k:8,m:8,n:365,rows:()=>[[1,1,1],[2,43,0],[44,329,1],[330,364,0]],red:[...seq(2,8),330],blue:()=>[1,...seq(44,49),85],
+ description:"Sekiz farklı sayı ve toplamları aynı renk olmasın. İlk 364 konumda, renkleri ters çevirmek dışında, tek bir yol var.",
+ note:"<b>Bu neden ispatı tamamlıyor?</b> Sınıflandırma teoremi diğer bütün 364’lük boyamaların zaten bir toplam içerdiğini gösteriyor. Burada son kalan boyamanın iki uzantısını deneyebilirsin."},
+ repeat:{k:20,m:19,n:4181,rows:t=>[[1,t,1],[t+1,170+20*(t+1),0],[171+20*(t+1),4180,1]],red:[...seq(200,218),210],blue:t=>[1,...seq(1,t),...seq(171+20*(t+1),171+20*(t+1)+18-t)],
+ description:"20 terimde 19 ayrı değer kullan. Bir sayı iki kez geçecek. İki başlangıcı da deneyebilirsin.",
+ note:"<b>Neden 4.163 yetmedi?</b> 19 farklı değer için Gaiser’in polinomu k = 20’de 18 eksik kalıyor. k = 21’de sonuç 4.376 ve polinom bundan sonra her k için doğru."},
+ twenty:{k:20,m:20,n:4770,rows:t=>[[1,t,1],[t+1,189+20*(t+1),0],[190+20*(t+1),4769,1]],red:seq(229,248),blue:t=>[...seq(1,t),...seq(190+20*(t+1),190+20*(t+1)+19-t)],
+ description:"Yirmi farklı toplanan için iki son boyama var. Başlangıçta 4 veya 5 mavi kullan. Son sayıda iki seçenek de bir toplam veriyor.",
+ note:"<b>İlk ayrılma.</b> 2023’teki alt sınır bu örnekte 4.751. Tam eşik 4.770. Her iki başlangıçta da 229’dan 248’e kadar olan yirmi sayı kırmızı kalıyor."}
+};
+let cell;
+let mode="eight",last=0,t=5,step=0,view;
+function press(button,on){button.setAttribute("aria-pressed",String(on))}
+function terms(xs){
+ let out=[];
+ for(let i=0;i<xs.length;){
+  let j=i+1;
+  while(j<xs.length && xs[j]===xs[j-1]+1) j++;
+  if(j-i>=9)out.push("<span>("+xs[i]+" + … + "+xs[j-1]+")</span>");
+  else out.push(...xs.slice(i,j).map(String));
+  i=j;
+ }
+ return out.join(" + ");
+}
+function example(which,end,prefix){
+ let item=data[which], rows=item.rows(prefix), xs=end?item.blue(prefix):item.red, n=item.n;
+ let colors=[-1];
+ for(let [lo,hi,c] of rows){if(lo!==colors.length)throw Error("Aralık");for(let j=lo;j<=hi;j++)colors.push(c)}
+ if(colors.length!==n||xs.length!==item.k||new Set(xs).size!==item.m||
+    xs.reduce((s,x)=>s+x,0)!==n||!xs.every(x=>colors[x]===end))throw Error("Geçersiz toplam");
+ return {item,rows,xs,colors,highlight:new Set(xs)};
+}
+function reflection(stage){
+ let colors=[-1];for(let i=1;i<=545;i++)colors[i]=Number(word[Math.min(i,546-i)-1]);
+ [[364,0],[321,3],[545,0]].slice(0,stage).forEach(([i,v])=>colors[i]=v);
+ let bad=[],count=0;
+ for(let z=2;z<=545;z++)for(let i=1;2*i<=z;i++){
+   count++;if(colors[z]===colors[i]&&colors[z]===colors[z-i])bad.push([i,z-i,z]);
+ }
+ if(count!==74256||bad.length!==Number(stage<2)||(stage===3&&colors.slice(1).join("")!==word))throw Error("545 tanığı");
+ return {colors,bad,highlight:new Set(stage<2?bad[0]:[364,321,...(stage===3?[545]:[])])};
+}
+function draw(){
+ if(mode==="calc"||!view)return;
+ const canvas=$("points"),g=canvas.getContext("2d"),box=canvas.getBoundingClientRect();
+ const w=box.width,h=box.height,ratio=Math.min(3,window.devicePixelRatio||1);
+ canvas.width=Math.round(ratio*w);canvas.height=Math.round(ratio*h);
+ g.setTransform(ratio,0,0,ratio,0,0);
+ const dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+ const colors=mode==="mirror"?["#ea9250","#3189b7","#a669d7","#218979","#dd5778",dark?"#c0cad5":"#51617a"]:[getComputedStyle($("swR")).color,getComputedStyle($("swB")).color];
+ const n=view.colors.length-1;
+ const cols=n===364?28:n===545?(w<420?33:46):n===4180?95:(w<420?90:126);
+ const rows=Math.ceil(n/cols), dx=w/cols,dy=h/rows, gap=Math.max(.45,Math.min(2.7,dx*.22,dy*.23));
+ for(let i=1;i<=n;i++){
+  let x=(i-1)%cols*dx,y=Math.floor((i-1)/cols)*dy;
+  let focus=view.highlight.has(i);
+  g.globalAlpha=focus?1:n>550?.47:.37;
+  g.fillStyle=colors[view.colors[i]];
+  g.beginPath();
+  g.roundRect(x+gap/2,y+gap/2,dx-gap,dy-gap,Math.min(2,(dy-gap)/3));g.fill();
+  if(focus&&n<=545){g.globalAlpha=1;g.lineWidth=1;g.strokeStyle=colors[view.colors[i]];g.stroke()}
+ }
+ if(n>545){
+   g.globalAlpha=1;
+   view.highlight.forEach(i=>{
+    g.fillStyle=colors[view.colors[i]];
+    g.fillRect((i-1)%cols*dx,Math.floor((i-1)/cols)*dy,dx,dy);
+   });
+ }
+ g.globalAlpha=1;
+ $("scale").textContent="Soldan sağa, satırda "+cols+" sayı. "+(mode==="mirror"?"Belirgin hücreler "+(step<2?"çatışmayı gösteriyor.":"değişen konumları gösteriyor."):"Belirgin hücreler toplananları gösteriyor.");
+ cell={cols,dx,dy,n,label:$("scale").textContent};
+}
+function inspect(event){
+ if(!cell||mode==="calc")return;
+ const box=$("points").getBoundingClientRect();
+ const x=Math.floor((event.clientX-box.left)/cell.dx),y=Math.floor((event.clientY-box.top)/cell.dy);
+ const i=y*cell.cols+x+1;
+ if(i<1||i>cell.n||x>=cell.cols){$("scale").textContent=cell.label;return}
+ const bit=view.colors[i], label=mode==="mirror"?"Renk "+bit:bit?"Mavi":"Kırmızı";
+ const note=mode==="mirror"?"Ayna eşi "+(546-i)+", renk "+view.colors[546-i]:
+  (view.highlight.has(i)?"Toplamda "+view.xs.filter(v=>v===i).length+" kez kullanıldı.":"Bu toplamda kullanılmadı.");
+ $("scale").textContent=fmt(i)+"  ·  "+label+"  ·  "+note;
+}
+function show(){
+ document.querySelectorAll("nav button").forEach(b=>press(b,b.dataset.show===mode));
+ $("experiment").hidden=mode==="calc";$("calculator").hidden=mode!=="calc";
+ if(mode==="calc"){calculate();return}
+ const mirror=mode==="mirror";$("last").hidden=mirror;$("actions").hidden=!mirror;$("twins").hidden=mirror||mode==="eight";
+ if(mirror){
+   view=reflection(step);$("heading").textContent="Aynayı nerede bozmak gerekir?";
+   $("intro").textContent="Yayımlanan ilk 273 rengi sabitle. Toplamı 546 olan her çifti aynı renge boya. Her adımda 74.256 çift yeniden sınanıyor.";
+   $("legend").innerHTML=["Yalnızca yansıma","364 • 5 → 0","321 • 0 → 3","545 • 5 → 0"].slice(0,step+1).map(x=>"<span>"+x+"</span>").join("");
+   document.querySelectorAll("[data-step]").forEach(b=>press(b,+b.dataset.step===step));
+   $("equation").className="math "+(step<2?"R":"T");
+   $("equation").textContent=step<2?view.bad[0][0]+" + "+view.bad[0][1]+" = "+view.bad[0][2]:step===2?"İki değişiklik yeterli.":"545 sayı, sıfır ihlal.";
+   $("why").textContent=["182 ile 364 ayna eşi. Aynı renk olmaları bu toplamı yasaklıyor.","364 artık doğru. Şimdi 43, 321 ve 364 sıfır renginde buluştu.","321’i 3 yapınca son çatışma kalkıyor. Sabit ilk yarı için aynaya en yakın çözüm tek.","545’in rengini değiştirmek de serbest. Bu, yayımlanmış tanığın kendisi."][step];
+   $("note").innerHTML="<b>Tek bir en yakın çözüm, 333.976.656.936.960 geçerli devam.</b> Bu sayı ilk 273 renk sabitken elde ediliyor. Her iki son seçim de S(6) ≥ 545 için tanık.";
+   $("points").setAttribute("aria-label","545 konumda "+view.bad.length+" çatışma. "+$("equation").textContent);
+ }else{
+   view=example(mode,last,t);const {item,rows,xs}=view;
+   press($("t4"),t===4);press($("t5"),t===5);press($("red"),last===0);press($("blue"),last===1);
+   $("heading").textContent=fmt(item.n)+" hangi renk olsun?";$("intro").textContent=item.description;
+   $("question").textContent="Son noktanın rengini seç";
+   $("legend").innerHTML=rows.map(([a,b,c])=>'<span class="'+(c?"B":"R")+'"><i class="mark"></i>'+(c?"Mavi ":"Kırmızı ")+range(a,b)+'</span>').join("");
+   $("equation").className="math "+(last?"B":"R");
+   $("equation").innerHTML=terms(xs)+' <span>= '+fmt(item.n)+'</span>';
+   $("why").textContent=item.m+" farklı sayı"+(item.k!==item.m?" ve "+(last?"1":"210")+" bir kez daha":"")+" kullanıldı. Toplananlar da sonuç da "+(last?"mavi.":"kırmızı.");
+   $("note").innerHTML=item.note;
+   $("points").setAttribute("aria-label",rows.map(([a,b,c])=>(c?"Mavi ":"Kırmızı ")+range(a,b)).join(". "));
+ }
+ draw();
+}
+function root(n){
+ if(n<2n)return n;
+ let x=1n<<BigInt((n.toString(2).length+1)>>1);
+ for(;;){let y=(x+n/x)>>1n;if(y>=x)return x;x=y}
+}
+function exact(k,m){
+ let h=m*(m-1n)/2n,G=k*k+(h+1n)*k+m*(m-2n);
+ if(k===m&&m<=4n)return [G,G];
+ const t=((m-1n)*(2n*k-m-2n)+2n*(k-1n))/(4n*(k-1n));
+ const u=h+k*(t+1n),w=m-t;
+ let arc=k-m+t*(t+1n)/2n+w*u+w*(w-1n)/2n;
+ let old=k===m?1n+(m-1n)*m*(m+5n)/2n:G;
+ return [arc>old?arc:old,G]
+}
+function onset(m){
+ if(m<=4n)return m;
+ const c=126n*(m+2n)/(m+17n);
+ const z=root(2n*(m-3n)**2n+c),l=(z+m-3n)/2n+1n;
+ return l<=m?m+1n:l
+}
+function calculate(){
+ const s=$("kk").value.trim(),w=$("mm").value.trim(),a=$("calcBox");
+ if(!/^[0-9]{1,35}$/.test(s)||!/^[0-9]{1,35}$/.test(w)||BigInt(s)<BigInt(w)||BigInt(w)<3n){
+   a.textContent="k ve m pozitif tam sayı olmalı. k ≥ m ≥ 3 seç.";return
+ }
+ let k=BigInt(s),m=BigInt(w),[n,g]=exact(k,m),j=onset(m);
+ a.innerHTML='<p class="math T">N = '+fmt(n)+'</p><p class="why">Son kaçınan uzunluk '+fmt(n-1n)+'. Polinomun verdiği sayı '+fmt(g)+'.</p><p class="why"><b>K('+fmt(m)+') = '+fmt(j)+'</b> · '+(n===g?"Bu k için polinom tam değeri veriyor.":"Bu k için polinom "+fmt(n-g)+" eksik kalıyor.")+'</p>';
+ if(k===92n && m===79n) a.innerHTML+='<p class="why"><b>Tek ortak zirve.</b> k &gt; m iken iki aile yalnızca burada aynı en iyi değeri veriyor. Birinde maviler 3.173–294.996 arasında. Diğerinde 1–22 ve 5.197–298.090 mavi.</p>';
+}
+function install(){
+ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{mode=b.dataset.show;show()});
+ document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{step=+b.dataset.step;show()});
+ $("red").onclick=()=>{last=0;show()};$("blue").onclick=()=>{last=1;show()};
+ $("t4").onclick=()=>{t=4;show()};$("t5").onclick=()=>{t=5;show()};
+ $("inputForm").onsubmit=e=>{e.preventDefault();calculate()};
+ for(let k=15n;k<=28n;k++){
+  let gain=exact(k,k)[0]-(1n+(k-1n)*k*(k+5n)/2n),bar=document.createElement("div");
+  bar.className=gain===0n?"flat":"";bar.style.height=Number(gain)*100/405+"%";
+  bar.title="k = "+k+"   +"+gain;
+  if(k===20n||k===24n||k===28n)bar.dataset.tag="+"+gain;
+  $("track").appendChild(bar);
+ }
+ $("points").addEventListener('pointermove',inspect);
+ $("points").addEventListener('pointerdown',inspect);
+ $("points").addEventListener('pointerleave',e=>{if(cell&&e.pointerType==="mouse")$("scale").textContent=cell.label});
+ new ResizeObserver(draw).observe($("points"));
+ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+ show();
+}
+install();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact two-colour Schur numbers with prescribed support · Onur Eşer</title>
+<meta name="author" content="Onur Eşer">
+<meta name="description" content="Compute the first forcing interval, the onset of Gaiser’s polynomial and all longest avoiding colourings for k ≥ m ≥ 3.">
+<link rel="canonical" href="https://hephaestus-zero.github.io/schur-thresholds/">
+<link rel="alternate" hreflang="en" href="https://hephaestus-zero.github.io/schur-thresholds/">
+<link rel="alternate" hreflang="tr" href="https://hephaestus-zero.github.io/schur-thresholds/tr/">
+<link rel="alternate" hreflang="x-default" href="https://hephaestus-zero.github.io/schur-thresholds/">
+<link rel="icon" type="image/svg+xml" href="assets/sign.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exact two-colour Schur numbers with prescribed support">
+<meta property="og:url" content="https://hephaestus-zero.github.io/schur-thresholds/">
+<meta property="og:description" content="Compute the first forcing interval, the onset of Gaiser’s polynomial and all longest avoiding colourings for k ≥ m ≥ 3.">
+<meta property="og:image" content="https://hephaestus-zero.github.io/schur-thresholds/assets/threshold-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exact two-colour Schur numbers with prescribed support · Onur Eşer · S(92, 79) = 298091">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="Exact two-colour Schur numbers with prescribed support">
+<meta name="citation_author" content="Onur Eşer">
+<meta name="citation_author_institution" content="Bandırma Onyedi Eylül University">
+<meta name="citation_publication_date" content="2026/12/12">
+<meta name="citation_language" content="en">
+<meta name="citation_pdf_url" content="https://hephaestus-zero.github.io/schur-thresholds/paper.pdf">
+<meta name="citation_keywords" content="Schur numbers, Ramsey theory, distinct summands, extremal colourings, Lean 4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Exact two-colour Schur numbers with prescribed support","headline":"Exact two-colour Schur numbers with prescribed support","author":{"@type":"Person","@id":"https://orcid.org/0009-0006-1294-8677","sameAs":"https://orcid.org/0009-0006-1294-8677","givenName":"Onur","familyName":"Eşer","name":"Onur Eşer","affiliation":{"@type":"CollegeOrUniversity","name":"Bandırma Onyedi Eylül University"}},"inLanguage":"en","abstract":"For every k ≥ m ≥ 3 we determine the first interval on which every two-colouring forces a monochromatic sum of k positive integers with exactly m distinct summands. Allowing at least m distinct summands gives the same threshold and the same extremal colourings. We obtain a formula with one square root for the least k from which Gaiser’s polynomial is exact, answering his Open Question 6.4. We classify all extremal colourings. In the range of Sun’s uniqueness conjecture the only exception is (k, m) = (92, 79). On the diagonal the two-colour weak Schur number is asymptotic to 9k³/16. The discrete results are accompanied by Lean 4 proofs.","url":"https://hephaestus-zero.github.io/schur-thresholds/","datePublished":"2026-12-12","version":"1","sameAs":"https://github.com/Hephaestus-Zero/schur-thresholds/releases/tag/v1","creativeWorkStatus":"Preprint","encoding":{"@type":"MediaObject","contentUrl":"https://hephaestus-zero.github.io/schur-thresholds/paper.pdf","encodingFormat":"application/pdf"}}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/threshold.js"></script>
+</head>
+<body>
+<header><span class="brand"><img src="assets/sign.svg" width="34" height="28" alt="">Ramsey theory</span>
+<nav aria-label="Language"><a lang="en" href="./" aria-current="page">English</a><a lang="tr" href="tr/">Türkçe</a></nav></header>
+<main><article>
+<h1>Exact two-colour Schur numbers with prescribed support</h1>
+<div class="by"><a href="https://orcid.org/0009-0006-1294-8677" rel="author"><strong class="citation_author">Onur Eşer</strong> <span>ORCID ↗</span></a><span>Bandırma Onyedi Eylül University</span></div>
+<div class="date"><time datetime="2026-12-12">12 December 2026</time> · Preprint v1</div>
+<div class="intro">
+<div><h2 class="kicker">Abstract</h2><p>For every k ≥ m ≥ 3 we determine the first interval on which every two-colouring forces a monochromatic sum of k positive integers with exactly m distinct summands. Allowing at least m distinct summands gives the same threshold and the same extremal colourings. We obtain a formula with one square root for the least k from which Gaiser’s polynomial is exact, answering his Open Question 6.4. We classify all extremal colourings. In the range of Sun’s uniqueness conjecture the only exception is (k, m) = (92, 79). On the diagonal the two-colour weak Schur number is asymptotic to 9k³/16. The discrete results are accompanied by Lean 4 proofs.</p></div>
+<aside aria-label="Downloads">
+<a class="paper" href="paper.pdf">Read the paper<small>PDF ↗</small></a>
+<a href="queries.pdf">Query algorithm<small>PDF ↗</small></a>
+<a href="https://github.com/Hephaestus-Zero/schur-thresholds/releases/tag/v1">Proofs and code<small>v1 ↗</small></a>
+<a download href="citation.bib">Cite this work<small>BibTeX ↓</small></a>
+</aside></div>
+<section class="highlight">
+<div class="figure" aria-hidden="true"><div><i></i><b></b><i></i></div><div><b></b><i></i><b></b></div><span>1</span><span>298090</span></div>
+<div><h2>Two colourings at (92, 79)</h2>
+<p>Here S(92, 79) = 298,091. Up to exchanging red and blue, exactly two colourings of 1 through 298,090 avoid the sum. For k ≥ max{m + 1, K(m)}, this is the only counterexample to <a href="https://github.com/PYCSON/restricted-schur-proofs/blob/v1.3.0/paper/restricted-schur-v1.3.tex#L277-L279">Sun’s Conjecture 12</a>.</p>
+<a id="showPair" href="#calculator" hidden>Compare the two colourings ↓</a></div>
+</section>
+<h2><span>01</span>When is a sum forced?</h2>
+<p>Choose the number of terms k and the number of distinct values m in the sum. A solution has the form <span class="math">x₁ + ⋯ + xₖ = y</span>, with every number in one colour. For instance, 1 + 1 + 3 + 5 = 10 has k = 4 and m = 3. The sum 10 is the fourth distinct value. Only the left-hand side contributes to m.</p>
+<section id="calculator" hidden aria-label="Exact threshold calculator">
+<div class="inputs">
+<label>Summands <i>k</i><input id="terms" inputmode="numeric" value="92" autocomplete="off" spellcheck="false" aria-describedby="limit"></label>
+<label>Distinct values <i>m</i><input id="distinct" inputmode="numeric" value="79" autocomplete="off" spellcheck="false" aria-describedby="limit"></label>
+</div>
+<div class="presets"><span>Examples</span><button type="button" data-pair="4,4">4, 4</button><button type="button" data-pair="8,8">8, 8</button><button type="button" data-pair="19,19">19, 19</button><button type="button" data-pair="20,19">20, 19</button><button type="button" data-pair="21,19">21, 19</button><button type="button" data-pair="92,79">92, 79</button></div>
+<p id="limit">k ≥ m ≥ 3 · Up to 100 digits per integer. Computed locally with exact integer arithmetic.</p>
+<p id="error" role="alert" hidden>Enter positive integers of at most 100 digits with k ≥ m ≥ 3.</p>
+<div id="answer" aria-live="polite">
+<div class="metrics">
+<div><p>Threshold <i>S(k, m)</i></p><output for="terms distinct" id="threshold"></output></div>
+<div><p>Polynomial <i>G</i></p><output for="terms distinct" id="base"></output></div>
+<div><p>Onset <i>K(m)</i></p><output for="distinct" id="onset"></output></div>
+</div>
+<p id="status"></p>
+<div class="patterns"><h3>All longest avoiding colourings</h3>
+<p>On the interval from 1 to <strong id="length"></strong>, up to swapping the colours. Each line gives one colouring. The endpoints are inclusive. Narrow segments are enlarged for visibility.</p>
+<div id="variants"></div></div>
+</div>
+</section>
+<noscript><p>Enable JavaScript for the calculator. With k = 20 and m = 19, the threshold is 4,181 and K(19) = 21.</p></noscript>
+<p class="after">At (92, 79), A is Gaiser’s construction and B is Sun’s with an initial blue block of length 22. For three different colourings, try (4, 4). <a href="reports/Schur-lab.html">Explore the Turkish interactive lab</a> ↗</p>
+<h2><span>02</span>The first value where the polynomial stays exact</h2>
+<p>For a fixed m, Gaiser proved that the polynomial G gives the threshold for every sufficiently large k. <a href="https://arxiv.org/pdf/2608.08789v1#page=12">Open Question 6.4</a> asks for the least such starting value K(m). Here K(19) = 21. At k = 20 the polynomial falls short by 18.</p>
+<div class="formula"><p>G = k² + (m(m − 1)/2 + 1)k + m(m − 2)</p>
+<p class="defs">K(3) = 3 &nbsp;·&nbsp; K(4) = 4</p>
+<p class="defs">m ≥ 5 &nbsp;·&nbsp; x = m − 3 &nbsp;·&nbsp; C = ⌊126(m + 2)/(m + 17)⌋</p>
+<p>K(m) = max{m + 1, 1 + ⌊(x + √(2x² + C))/2⌋}</p></div>
+<p>Both the exact and the at-least conditions count distinct values on the left. <a href="https://arxiv.org/abs/2608.08789v1">Gaiser’s paper</a> uses this convention in the introduction. A condition printed in §6 of version 1 counts the result as well. Read literally, at least m distinct values in the whole equation means at least m − 1 distinct summands, since y exceeds every summand.</p>
+<h2><span>03</span>What happens at 365?</h2>
+<p>With eight distinct summands, every longest avoiding colouring agrees up to swapping red and blue. Colour 1 and the interval 44–329 blue. Colour the other positions through 364 red. Either choice for 365 completes a sum in that colour.</p>
+<div class="sums"><p class="red"><b>Red</b>2 + 3 + 4 + 5 + 6 + 7 + 8 + 330 = 365</p>
+<p class="blue"><b>Blue</b>1 + 44 + 45 + 46 + 47 + 48 + 49 + 85 = 365</p></div>
+<p>Earlier work by <a href="https://doi.org/10.5281/zenodo.24050500">Puyi Sun</a> already gives 365, 505 and 676 in the all-distinct case, the value 4,181 for (20, 19), K(3) through K(20), an asymptotic estimate for K(m) up to O(1), and a three-block lower bound of 4,770 for (20, 20). The formula here covers all k ≥ m ≥ 3 and gives the matching upper bound at (20, 20). <a href="https://github.com/PYCSON/restricted-schur-proofs/tree/v1.3.0">Sun’s proof files</a>.</p>
+<p>For k &gt; m, the threshold equals the maximum of G and the best bound from Sun’s shifted three-block family. This answers <a href="https://github.com/PYCSON/restricted-schur-proofs/blob/v1.3.0/paper/restricted-schur-v1.3.tex#L788-L792">questions 1 and 2 in §10 of Sun’s paper</a> in their stated ranges.</p>
+<p><a href="https://doi.org/10.1007/s11139-023-00760-y">Ahmed, Boza, Revuelta and Sanz</a> gave the earlier all-distinct lower bound and exact values for six and seven summands. See also <a href="https://oeis.org/A365190">OEIS A365190</a>.</p>
+<h2><span>04</span>Proofs and verification</h2>
+<p>The Lean 4 files formalize the exact thresholds, the onset formula and the classification of extremal colourings. The asymptotic limit and the worst-case Θ(m) colour-query algorithm are separate written arguments. The query count measures distinct positions inspected.</p>
+<div class="links"><a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/proofs/WeakSchur.lean">Lean entry point</a><a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/proofs/WeakSchur/Radical.lean">Onset proof</a><a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/src/restricted.py">Python implementation</a><a href="queries.pdf">Algorithm note</a></div>
+<p>Nanoda checked the dependencies of 37 selected Lean theorems, 7,844 declarations in all. <a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/proofs/WeakSchur/Sun.lean">Uniqueness proof</a> · <a href="https://github.com/Hephaestus-Zero/schur-thresholds/blob/v1/notes/prefix.md">Six-colour supplement</a></p>
+<p class="note">AI tools, principally OpenAI Codex, played a central role in discovering the results, developing the proofs, writing the programs, formalizing the mathematics in Lean, verifying the calculations and preparing the manuscripts.</p>
+</article></main>
+<footer><a href="https://github.com/Hephaestus-Zero/schur-thresholds">GitHub repository</a><a href="https://github.com/Hephaestus-Zero/schur-thresholds/releases/tag/v1">Version 1</a><a href="citation.bib">BibTeX</a></footer>
+</body>
+</html>

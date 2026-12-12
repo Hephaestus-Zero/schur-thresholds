@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and state the version of the formal proofs or software used."
+type: software
+title: "Formal proofs and algorithms for exact two-colour Schur numbers with prescribed support"
+authors:
+  - family-names: "Eşer"
+    given-names: "Onur"
+    orcid: "https://orcid.org/0009-0006-1294-8677"
+version: "1"
+date-released: 2026-12-12
+url: "https://github.com/Hephaestus-Zero/schur-thresholds/releases/tag/v1"
+repository-code: "https://github.com/Hephaestus-Zero/schur-thresholds"
+preferred-citation:
+  type: unpublished
+  title: "Exact two-colour Schur numbers with prescribed support"
+  authors:
+    - family-names: "Eşer"
+      given-names: "Onur"
+      orcid: "https://orcid.org/0009-0006-1294-8677"
+  year: 2026
+  month: 12
+  url: "https://github.com/Hephaestus-Zero/schur-thresholds/releases/tag/v1"
+  notes: "Preprint, version 1"

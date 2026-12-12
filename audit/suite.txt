@@ -1,0 +1,24 @@
+test_all_majority_prefixes (test_hand.HandProof.test_all_majority_prefixes) ... ok
+test_four_pairs (test_hand.HandProof.test_four_pairs) ... ok
+test_one_surviving_prefix (test_hand.HandProof.test_one_surviving_prefix) ... ok
+test_exact_values (test_lab.Lab.test_exact_values) ... ok
+test_compact (test_patterns.Classify.test_compact) ... ok
+test_complete_small_cases (test_patterns.Classify.test_complete_small_cases) ... ok
+test_one_comparison (test_patterns.Classify.test_one_comparison) ... ok
+test_query_trace (test_patterns.Classify.test_query_trace) ... ok
+test_radical_and_joint_maximum (test_patterns.Classify.test_radical_and_joint_maximum) ... ok
+test_ties (test_patterns.Classify.test_ties) ... ok
+test_545 (test_search.Check.test_545) ... ok
+test_constructions (test_search.Check.test_constructions) ... ok
+test_diagonal (test_search.Check.test_diagonal) ... ok
+test_ending (test_search.Check.test_ending) ... ok
+test_invalid (test_search.Check.test_invalid) ... ok
+test_lemmas (test_search.Check.test_lemmas) ... ok
+test_random (test_search.Check.test_random) ... ok
+test_repeated (test_search.Check.test_repeated) ... ok
+test_stress (test_search.Check.test_stress) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 15.505s
+
+OK

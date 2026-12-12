@@ -1,0 +1,267 @@
+\input{style}
+\newcommand{\runningtitle}{Colour queries}
+\newcommand{\qr}{https://github.com/Hephaestus-Zero/schur-thresholds}
+\newcommand{\qfile}[2]{\href{\qr/blob/v1/#1}{\texttt{#2}}}
+\newcommand{\qhead}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\qfloor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\qceil}[1]{\left\lceil #1\right\rceil}
+\hypersetup{pdfsubject={Deterministic query complexity at two-colour Schur thresholds},pdfkeywords={Ramsey theory, Schur numbers, query complexity, constructive proofs}}
+\begin{document}
+\paperhead{Finding monochromatic sums with few colour queries}
+\begin{abstract}
+An oracle reveals the colour of one integer at a time in an arbitrary two-colouring at the first forcing length for a sum of \(k\) terms with \(m\) distinct values. We give a deterministic algorithm that finds such a sum in at most \(110m\) queries, uniformly over \(k\ge m\ge3\). Every deterministic algorithm needs at least \(2m+1\) queries in the worst case. The key to a bound independent of \(k\) is that transferring repeated terms between two nearby positions realizes a whole range of shifts.
+\end{abstract}
+
+\section{The search problem}
+Write \([n]=\{1,\ldots,n\}\). Fix \(k\ge m\ge3\). A query at \(x\in[N]\) reveals \(c(x)\), where \(c\) is a fixed function to two colours. A certificate consists of distinct \(x_1,\ldots,x_m\in[N]\), positive integer multiplicities \(d_1,\ldots,d_m\) and a point \(y\in[N]\) such that
+\[
+ \sum_i d_i=k,\qquad y=\sum_i d_i x_i,\qquad c(x_i)=c(y)\quad(1\le i\le m).
+\]
+The oracle comes with no promise of a block structure. We count distinct queried positions. Arithmetic, the cost of evaluating the oracle and the number of bits needed to write the answer are separate costs. The multiplicities stay compressed.
+
+\qhead{Threshold}We use the first forcing length \(N=S(k,m)\) from [1, \S1]. Put \(r=k-m\), \(H=\binom m2\) and, for \(0\le t<m\), set
+\[
+\begin{aligned}
+G&=k^2+(H+1)k+m(m-2),& E&=1+(m-1)m(m+5)/2,\\
+A_t&=H+(m-1)t+r(t+1),& F_t&=m(2m-1)+(m-1-t)A_t+r(t+2).
+\end{aligned}
+\]
+Writing \(F_*=\max_{1\le t<m}F_t\), we have
+\[
+ N=\begin{cases}
+ G & k=m\in\{3,4\},\\
+ \max\{E,F_*\}& k=m\ge5,\\
+ \max\{G,F_*\}& k>m .
+ \end{cases}
+\]
+The same \(N\) applies if at least \(m\) distinct summands are required. For \(t\ge1\), \(F_t\) is the three-block bound of Sun [2, Proposition 19].
+
+\qhead{Theorem}For either support condition the optimal deterministic worst-case query count lies between \(2m+1\) and \(110m\). Thus the complexity is \(\Theta(m)\) uniformly in \(k\). When \(k=m\ge64\) the upper bound improves to \(20m\).
+
+\qhead{Lower bound}Every distinct position in the certificate must be queried. Flipping an unread one preserves the transcript but invalidates a monochromatic answer, since the sum is larger than every summand. Answer the first \(2m\) distinct queries alternately red and blue. Each colour occurs at most \(m\) times in every such prefix, while a certificate requires at least \(m+1\) positions of one colour. These answers extend to a fixed colouring. Sections 2--6 construct a certificate with exactly \(m\) inputs in its support. Section 7 counts the queries.
+
+\newpage
+\section{A small set of observed colours}
+Except for \(r=0,\ m<8\), handled in Section 4, begin by reading \([2m-1]\). Call its majority red, let \(t\) count the blues there and let \(p=p_1<\cdots<p_m\) be the first \(m\) reds. An \emph{anchor list} has \(k-1\) terms and \(m-1\) distinct values of a single colour. Appending a new value of that colour gives a legal input list. When its sum is in range we query it. A matching answer finishes the search, so in continuing the argument we may infer the opposite colour.
+
+\subsection{Translation}
+Take the red anchors \(p_1,\ldots,p_{m-1}\) with \(r\) extra copies of \(p\). Put
+\[
+ s=p_{m-1},\qquad a=\sum_{i<m}p_i+rp\le A_t.
+\]
+Keep the \(t\) blues and translate each unused red \(x\) of the prefix to \(x+a\). These translated points must be blue or we finish. They are distinct, exceed \(2m-1\) since \(x\ge m\) and \(a\ge m\), and fit since \(2m-1+A_{m-1}\le N\). We now have \(m\) blues.
+
+At any stage let \(q=q_1<\cdots<q_m=b\) be the \(m\) smallest \emph{observed} blues, and put \(T=\sum_iq_i+rq\). As observations accumulate, \(b,q,T\) never increase. Initially
+\[
+ T=m(2m-1)+(m-1-t)a+r(p+q),\qquad
+ 2m\le b\le 2m-1+A_{m-1}\le \tfrac32m^2+rm .
+\]
+For \(r=0\), \(T\le F_t\) and \(F_0<E\). For \(r>0,\ q>m\), the first \(m\) positions are red, \(a=H+r\) and \(q\le m+a\), giving \(T+a\le G\). For \(r>0,\ q\le m\), we have \(t\ge1\) and \(T\le F_t\). Indeed, if \(q=1\), then \(p\le t+1\). Otherwise \(p=1\) and \(a\le A_t-rt\), where \((m-1-t)t\ge q-t-1\). Thus \(T\le N\) in all cases, using only observed points [1, \S4]. Read \(T\). If blue, return the selected inputs. Henceforth it is red.
+
+\subsection{Reflection}
+When \(T+a\le N\), query \(T+a\) and then \(b+a\). The first must be blue by appending \(T\) to the red anchors. The second must be red, since otherwise replacing \(b\) in the blue sum by \(b+a\) succeeds. For each pair
+\[
+             s<x<y<b,\qquad x+y=s+b,
+\]
+two reds would replace \(s\) in the red anchors by \(x,y\) and give the red sum \(b+a\).
+
+If \(b\ge8m\), use the \(m\) consecutive smaller members ending at \(\lfloor(s+b-1)/2\rfloor\). The pairs are disjoint and inside \((s,b)\), since \(s\le2m-2\). Each member is at most \(b/2+2m\). Either the search succeeds or each pair supplies an observed blue, so reselection gives
+\[
+                      b_{\rm new}\le b/2+2m .
+\]
+After \(j\) full rounds the bound is \(b\le b_{\rm initial}/2^j+4m\), by summing a geometric series. Each round costs at most \(2m+3\) queries, including the tests at \(T,T+a,b+a\). Once \(T+a\) fits, it continues to fit. Stop reflecting when \(b<8m\) or the prescribed round limit is reached.
+
+\subsection{Which branch to use}
+For \(r=0\) use Section 4. For \(r>0\) use Section 5 when both \(m<64\) and \(r<32m\), and Section 6 otherwise. The bounded scans in Sections 4 and 5 recover the first \(m\) blues globally. The large-parameter branches need only the observed blues. Before reflecting in these branches, use Section 3 if the second translation would go out of range.
+
+\newpage
+\section{Making room for the second translation}
+Suppose initially \(T+a>N\). A direct search below \(b\) could be expensive. For \(m\ge64\) one short interval near \(T/k\) suffices.
+
+\subsection{How many blue points were in the prefix?}
+On the diagonal \(t\ge9\). Otherwise \(T\le F_8\) and \(a\le H+8(m-1)\), whereas
+\[
+ F_{15}-F_8=7(m-1)(m-48)/2>H+8(m-1).
+\]
+For \(r>0\) we must have \(q\le m\) and \(F_t+A_t>G\). The identity
+\[
+ 2(F_t+A_t-G)=(m-1)t(m-2t)-r\big((m-t)^2+t^2+m-2\big)-2r^2
+\]
+implies \(r<t<m/2\). Indeed the right side decreases with \(r\) and is negative at \(r=t>0\). This implication holds also for small \(m\). For \(m\ge64\) we obtain \(t\ge10\), since otherwise \(T\le F_9,\ a\le H+9(m-1)+80\), but
+\[
+ F_{16}-F_9=7\big((m-1)(m-52)/2+r(m-26)\big)>H+9(m-1)+80.
+\]
+Both comparisons use the increase of \(F_t\) up to the indicated small index, immediate from its vertex \((m-1)(2k-m-2)/(4(k-1))\). Now \(a\le3m^2/2\) on the diagonal and \(a\le5m^2/4\) otherwise. Substitution in \(T>E-a\) or \(T>G-a\), respectively, gives \(T/k>m^2/2\).
+
+\subsection{The central interval}
+Put \(M=\lfloor T/k\rfloor\), and take \(c_0=3\) if \(r=0\), \(c_0=4\) otherwise. The interval
+\[
+           [L,R]=[M-c_0m,M+c_0m]
+\]
+lies in \([2m,N]\) by the preceding lower bound and \(T\le N\). Read it, counting blue positions as holes. If there are \(h<m\) holes, use the constructive interval lemma [1, \S3]. Its hypotheses and target range are
+\[
+\begin{gathered}
+ R-L+1\ge m+4h,\qquad
+ (m-2-r)(R-L)\ge(m-1)(m-2+2h)\quad(r>0),\\
+                k(L+h)+H\le T\le k(R-h)-H .
+\end{gathered}
+\]
+They follow from \(m-2-r\ge(m-1)/2\) for \(r>0\), \(0\le T-kM<k\) and \(k(c_0m-h)\ge H+k\). The lemma constructs \(m\) distinct reds and \(r\) further copies of a chosen one with sum \(T\). It peels off the smallest or largest survivor, repeating it when needed on the first step. The two achievable intervals overlap by the second inequality. For the last two terms, at least \(h'+1\) disjoint pairs realize the target when \(h'\) holes remain. All these colours have been read.
+
+Otherwise combine the original \(t\) small blues with \(m-t\) blues from the interval, repeating the smallest \(r\) times in addition. Reselecting can only decrease their total, so
+\[
+ T_{\rm new}\le 2m(t+r)+(m-t)(T/k+c_0m)
+             \le T-(t+r)T/k+c_0m^2 ,
+\]
+using \(2r\le(c_0-2)t\). The decrease exceeds \(3m^2/2\) by the bounds on \(t\) and \(T/k\), hence \(T_{\rm new}+a\le N\).
+
+\newpage
+\section{Two paths to a common sum}
+\qhead{Meeting lemma}Let \(R_0,R_1\) be red anchor lists and \(B\) a blue anchor list. In formulas use the same letters for their totals. Suppose \(R_1-R_0=d>0\), and \(u,u+d\) have different colours, exceed every anchor value and satisfy \(u+d+R_0+B\le N\). From \(u\) use shifts \(R_1,B\), and from \(u+d\) use \(R_0,B\), in each case taking the matching colour first. The paths end at
+\[
+                     u+R_1+B=u+d+R_0+B .
+\]
+Each step appends the current point to the corresponding list. If neither step succeeds, each flips the colour. The paths would preserve opposite initial colours at the same endpoint, which is impossible. Only two intermediate points and their common endpoint may need new queries.
+
+On a progression with oppositely coloured endpoints, query a middle term and keep a half with different endpoint colours. From \(D\) steps, at most \(\lceil\log_2(D/j)\rceil\) bisections reduce the gap to \(j\) steps or fewer when \(1\le j\le D\), since each new length is at most half the old length rounded up. This needs no monotonicity of the colouring. If the list difference can realize several multiples of the progression step, stop as soon as the remaining gap is realizable.
+
+\subsection{The diagonal case}
+For \(k=m\le7\), query at most \(N\le253\) positions. Scan in increasing order and store, for each colour, a representative subset for each attainable size and sum. Test the current point as a target before including it as an input. The threshold guarantees success.
+
+Now suppose \(k=m\ge8\). For \(m<64\) scan through the originally constructed \(b\), after the preliminary tests described in Section 7. The selected blues are now the first \(m\) globally. If \(T+a>N\), [1, \S6] gives a red representation of \(T\) by the interval lemma on \([2m,b-1]\). Otherwise test every reflected pair. Failure gives, for \(v=s-(m-1)\),
+\[
+ \left\lfloor(b-s-1)/2\right\rfloor\le m-1-v,\qquad b\le3m-1-v ,
+\]
+because exactly \(m-1-v\) blues lie in \((s,b)\). For \(m\ge64\), instead use Section 3 if needed and at most four reflection rounds. Then
+\(b\le\max\{8m,3m^2/32+4m\}\le m^2/6\).
+
+Among the first \(m\) reds, two successive points are at distance \(d\le2\) by averaging. Omitting one or the other gives \(R_1>R_0\) differing by \(d\). Let \(B\) consist of the first \(m-1\) selected blues. Put \(e\) equal to the least even number above \(b\). Append \(e\) to the initial red anchors or to \(B\), according to its colour. If the total is odd, remove an odd anchor and include \(e+2\). If \(e+2\) was needed and differs in colour from \(e\), it gives the other endpoint immediately. Otherwise query the resulting even total. It either finishes the search or differs in colour from \(e\). Bisect with step \(d\), then apply the meeting lemma.
+
+\qhead{Room for both paths}For \(m<64\), \(R_1\le H+(m-1)v+2m-2\), \(B\le(m-1)b-H\). Their sum is at most \(3m^2-2m-1\). The far endpoint is at most \((m-1)(3m-1)-H+6m+4\). Together these bounds are at most \(E\), with slack \((m^3-7m^2-6m-6)/2\ge0\). For \(m\ge64\) the far endpoint is at most \((m+1)b-H+6\), and including both shifts costs at most \(2mb+3m^2/2+6\le E\).
+
+\newpage
+\section{Repetitions with a bounded scan}
+Suppose \(r\ge1,\ m<64\) and \(r<32m\). A bounded scan reduces this range to the exact argument of [1, \S\S4--6]. We spell out how to extract an answer at each stage.
+
+\subsection{Locating the first blue points}
+If initially \(T+a>N\), then \(r<t<m/2\), so \(a\le5m^2/4\) and \(b\le5m^2/4+2m\). Otherwise carry out at most ten reflection rounds. In this case the initial \(b\) is at most \(33.5m^2\). Iterating Section 2 gives \(b<8m\), since \(33.5m^2/2^{10}+4m<8m\) for \(m<64\).
+
+After the preliminary tests, scan up to the current \(b\) and reselect the first \(m\) blues globally. Query the resulting \(T\). If it is red and \(T+a>N\), the estimates in [1, \S6] put \(T\) in the guaranteed interval of Section 3 with \(L=2m,\ R=b-1,\ h=m-1-t\). Thus the observed red points supply the inputs. The following estimates also justify the diagonal scan in Section 4.
+
+\qhead{Interval estimates}In this case \(t\ge2\), since \(F_0+A_0\le E,\ F_1+A_1=E\) on the diagonal and \(1\le r<t<m/2\) otherwise. For \(r>0\), Section 3's identity precludes overflow for \(m\le6\) by substitution. Write \(P=E\) on the diagonal and \(P=G\) otherwise. With \(J=m^2/2+2m\), put
+\[
+ D(x)=t(2m-1)-\tbinom t2+(m-t)x-\tbinom{m-t}2 .
+\]
+The first \(m\) blues give \(T\le D(b)+rm\). The estimates \(D(J)+rm+A_t<P\) and \(P-A_t>k(2m+h)+H\) follow by expansion [1, \S6]. Thus \(b>J\), the lower endpoint fits and \(b-2m>m^2/2\ge m+4h\). For \(r>0\), \(m-2-r\ge h,\ m-2\le2h\) and \(b-1-2m\ge4(m-1)\) give the weighted condition. The upper endpoint exceeds \(D(b)+rm\) by \(t(b-2m+1)+t^2-m^2+r(b-2m+t)>0\).
+
+\qhead{Reflection after the scan}If \(T+a\le N\), use Section 2 on all reflected pairs. Unless a solution is found, the counting argument in Section 4 gives \(b\le3m-1-v\).
+
+\qhead{The endpoint \(b=3m-1\)}Then \(s=m-1\), the initial anchors occupy \([m-1]\), every reflected pair contains exactly one blue, and the centre \(2m-1\) is red. If \(b-1\) is red, append it and transfer one extra copy from 1 to 2 to reach the red point \(b+a\). Otherwise its partner \(m\) is red. Replace \(s\) by \(m,2m-1\) and move one extra copy from 1 to \(m\). The increase is \(m+2m-1-s+m-1=b\), again giving \(b+a\).
+
+\subsection{A short bridge}
+It remains to treat \(b\le3m-2\). If some three consecutive positions in \([b]\) have different endpoint colours, call the centre \(x\), its matching endpoint \(z\) and the other \(y=2x-z\). Locally call the colour of \(x\) red. Choose \(m\) reds \(D\) including \(x,z\), and \(m\) blues \(C\) including \(y\). Put \(u=\min(D\setminus\{x\})\), \(w=\min(C\setminus\{1,y\})\), and test
+\[
+                  Z=\sum_{i\in D}i+x+(r-1)u,\qquad
+                  V=\sum_{i\in C}i+rw .
+\]
+Both exceed \(b\), since each is at least \(m(m+1)/2+2r\). As \(u\le2m,\ w\le2m+1\) and \(x-y\le1\), summing the largest \(2m\) positions of \([3m-2]\) gives [1, \S5]
+\[
+        Z+V-y\le4m^2-3m+1+2m(r-1)+(2m+1)r\le G .
+\] If both tests fail, \(Z\) is blue and \(V\) red. Remove \(y\) from the blue list and append \(Z\). In the red list replace the two copies of \(x\) by one more \(z\) and append \(V\). Both sums equal \(Z+V-y\), so querying it decides which list succeeds.
+
+If all such windows have equal endpoint colours, the prefix alternates, starting red. Use the first \(m-1\) odds and evens with \(r\) extra copies of their minima. The even sum \(L=m(m+1)+2r\) obtained by appending \(2m\) either works or is red. In the latter case bisect from \(2m\) to \(L\) on the evens and move one extra copy from 1 to 3 for a shift of two. Section 6 verifies the endpoint bound.
+
+\newpage
+\section{Repetitions with a variable shift}
+Now \(r\ge1\) and either \(m\ge64\) or \(r\ge32m\). In the latter case \(T+a>N\) is impossible. In the former, make room by Section 3 if necessary. Perform at most five reflection rounds. Iteration gives
+\[
+      b\le(3m^2/2+rm)/32+8m,\qquad q\le(m^2+r)/32+8m .
+\]
+For the second estimate, \(q\le2m-1\) if the initial prefix has a blue. Otherwise \(t=0\) and the original maximum satisfies \(b\le2m-1+H+r\le m^2+r\). The additive \(8m\) allows for early stopping.
+
+\subsection{Adjacent red positions}
+Suppose the original prefix contains consecutive reds \(i,i+1\). For \(R_0\) choose \(m-1\) distinct reds including both and assign all \(r\) extra copies to \(i\). Moving \(j\) of them to \(i+1\) realizes every difference \(1\le j\le r\) while preserving the support. For \(B\) take \(q_1,\ldots,q_{m-1}\) with the extra copies at \(q\).
+
+Query the current \(T\), which exceeds all anchor values. If it is blue we finish. Otherwise append it to \(R_0\). The point \(T+R_0\) either gives a red solution or is blue. Bisect between these endpoints until their distance is at most \(r\), and transfer the corresponding number of copies. The meeting lemma applies, since the largest possible query is bounded by
+\[
+\begin{aligned}
+ T+2R_0+B
+ &\le 2mb+2rq+4m(m+r)\\
+ &\le 3m^3/32+rm^2/8+20m^2+20rm+r^2/16\ \le G .
+\end{aligned}
+\]
+Indeed \(2G=m^3+3m^2-2m+r(m^2+3m+2)+2r^2\). For \(m\ge64\) the cubic and \(rm^2\) terms absorb the quadratic and \(rm\) terms. For \(r\ge32m\) use \(15r^2/16\ge30rm\) and \(10rm\ge20m^2\).
+
+\subsection{An alternating prefix}
+Without adjacent reds, the \(m\) majority positions must be exactly the odds through \(2m-1\). The first \(m-1\) odds and evens with repetitions at their minima give
+\[
+       R_0=(m-1)^2+r,\qquad B=m(m-1)+2r .
+\]
+Moving \(j\) extra copies from 1 to 3 realizes every difference \(2j\) for \(1\le j\le r\). Start at \(e=2m\) with the matching list. An odd total is possible only in the red case. Then replace the last odd anchor \(2m-3\) by \(e+2\). Either this new point is blue or the resulting red list has an even sum. As in Section 4, if no solution has appeared we have opposite colours at two even positions.
+
+The far endpoint is at most \(L=m(m+1)+2r\), since even the modified red sum is \(m^2+6+r\le L\) in this range. Also
+\(
+ L+R_0+B=3m^2-2m+1+5r\le G
+\)
+for all \(r\ge1,\ m\ge3\) [1, \S5]. Bisect on the evens until the gap is at most \(2r\). In both cases of this section the initial distance in progression steps divided by \(r\) is at most \(2m(m+r)/r\le3m^2\). Thus \(\lceil\log_2(3m^2)\rceil\) bisections suffice even for arbitrarily large \(k\).
+
+\newpage
+\section{Counting the queries}
+\subsection{Preliminary tests}
+The implementation caches every colour. Immediately after the first translation it tests \(T\), and when possible \(T+a,b+a\), without yet inspecting reflected pairs. These tests cost at most \(3m+3\) queries including the prefix and translations. The diagonal branch with \(m\ge64\) defers the latter two tests to the first reflection.
+
+If \(T+a>N\), try to express the red target \(T\) compactly before looking for more blue points. Write \(T-H=k\ell+v\) with \(0\le v<k\). Start with \([\ell,\ell+m-1]\). For \(r=0\), raise the largest \(v\) terms by one. For \(r>0\) and \(v\le r(m-1)\), distribute \(r\) extra copies between offsets \(\lfloor v/r\rfloor\) and \(\lceil v/r\rceil\) from \(\ell\), making their offsets sum to \(v\). The only other possibility is \(r=1,\ v=m\). Raise the last point by two and repeat the penultimate point. Each choice has support size \(m\) and sum \(T\). If all the inputs are red, return them.
+
+Since \(T\) is a valid weighted sum, \(\ell\ge1\). Also \(M-m\le\ell\le M\) for \(M=\lfloor T/k\rfloor\), so the compact test is included in the central scan whenever the scan takes place. On the diagonal with \(8\le m<64\) the code may also try the interval of radius \(3m\) if in range. It needs only the unweighted interval lemma when there are fewer than \(m\) holes. A failed preliminary test never discards an observation.
+
+\subsection{Worst-case budgets}
+\qhead{Diagonal}For \(m\le7\) we have \(253\le110m\). For \(8\le m<64\) the initial probes and full prefix scan, apart from the optional centre and a constant number of tests, lie in \([1,3m^2/2]\). Allow \(6m+1\) for the centre, \(2m\) bisections as \(N\le m^3\), and 20 more tests for totals, endpoints and paths. This gives at most \(110m\) queries. For \(m\ge64\) the budget is
+\[
+        3m+(6m+1)+4(2m+3)+(2m+10)\le20m .
+\]
+
+\qhead{Bounded scan with repetitions}With initial overflow, allow \(5m^2/4+2m\) for the prefix and all first translations, \(m\) for the compact test, one for the original \(T\), and \(2m+12\) for later tests. This last allowance covers bisection since \(r<m/2\) and \(L=m(m+1)+2r\). Without initial overflow, allow \(3m+3\) initial queries, \(10(2m+3)\) for reflections, \(8m\) for the scan and \(4m+12\) for the remaining tests. Here \(r<32m\), so \(L<m^2+65m\) and \(\lceil\log_2 L\rceil\le4m\). In either case the total is below \(90m\).
+
+\qhead{Variable shift}For \(m\ge64\) the bound is
+\[
+   (3m+3)+(8m+1)+5(2m+3)+\lceil\log_2(3m^2)\rceil+8\le32m .
+\]
+For \(3\le m<64\) in this branch, omit \(8m+1\) since the central scan cannot arise. The same \(32m\) bound holds. These estimates complete the proof of the theorem.\hfill\(\square\)
+
+\newpage
+\section{Reproducing the search}
+The following runs use an extremal colouring of \([N-1]\) from [1, \S1], extended by a red point at \(N\). The oracle reveals no block boundaries. Each count concerns this particular input.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+\(k\)& \(m\)& Avoiding word & \(N\) & Queries\\
+\midrule
+8&8& Four blocks &365&24\\
+20&20& Three blocks, \(t=4\) &4\,770&76\\
+20&19& Three blocks, \(t=5\) &4\,181&71\\
+1\,000&1\,000& Three blocks, \(t=250\) &563\,187\,250&3\,750\\
+\(10^{12}\)&8& Standard &\(10^{24}+29\cdot10^{12}+48\)&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+For three blocks the blue positions are \([1,t]\cup[H+k(t+1),N-1]\). The first row has blues at 1 and in \([44,329]\). The standard word has blue interval \([H+k,k(H+k)+H-1]\). Sun [2] gives the three-block construction, the least values \(K(m)\) from which Gaiser's polynomial \(G\) is exact for each \(3\le m\le20\), the values 365 and 4181, and the lower bound 4770 for \(k=m=20\). See also [1, \S11].
+
+\qhead{One thousand inputs}The first 1,999 queries reveal 250 blues and 1,749 reds. The first 999 reds sum to \(251+\cdots+1249=749250\). Translating the remaining 750 reds gives blues from 750500 to 751249. Hence
+\[
+     T=(1+\cdots+250)+(750500+\cdots+751249)=563187250 .
+\]
+The next query finds \(T\) red. Take \([562687,563687]\) and discard \(562937\). The remaining 1,000 points are red and their sum is \(1001\cdot563187-562937=T\). This accounts for \(1999+750+1+1000=3750\) distinct queries.
+
+\qhead{One trillion terms}For the last row, \(k-7\) copies of 1, the integers 2 through 7 and \(Z=k(k+28)+28\) have sum \(Z+k+20=N\). The answer uses eight position--multiplicity pairs.
+
+\qhead{Implementation}Run \texttt{python3 scripts/demo.py 20 19 -{}-last red} from the release root, replacing the two parameters for other rows. The search is in \qfile{src/restricted.py}{src/restricted.py} and \qfile{src/weak_schur.py}{src/weak\_schur.py}. The checker verifies the number of distinct inputs, sums the reported multiplicities and weighted values, and checks all colours through the cache. The all-distinct routine uses unit multiplicities.
+
+\qhead{Methodology and scope}Onur E\c{s}er directed the investigation. OpenAI Codex played a substantial role in the mathematical research, algorithm design, proofs, implementation, verification runs and drafting. The query bounds have written proofs with program tests. The Lean development accompanying [1] does not formalize the search algorithm or its query complexity. This preprint has not undergone peer review.
+
+\section*{References}
+\small
+[1]\quad Onur E\c{s}er. \href{\qr/releases/tag/v1}{\emph{Exact two-colour Schur numbers with prescribed support}}. Companion paper and software, version 1, 12 December 2026.
+
+[2]\quad Puyi Sun. \href{https://doi.org/10.5281/zenodo.24050500}{\emph{On two open questions of Gaiser on restricted generalized Schur numbers}}. Preprint v1.3, 8 November 2026. See Theorems 3 and 25, Proposition 19 and Corollary 20.
+\end{document}

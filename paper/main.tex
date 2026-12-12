@@ -1,0 +1,335 @@
+\input{style}
+\newcommand{\runningtitle}{Two-colour Schur numbers with prescribed support}
+\newcommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}\setlength{\topsep}{3pt}}
+\newcommand{\repourl}{https://github.com/Hephaestus-Zero/schur-thresholds}
+\newcommand{\repo}[2]{\href{\repourl/blob/v1/#1}{#2}}
+\hypersetup{pdfsubject={Exact thresholds, weak Schur numbers and extremal colourings},pdfkeywords={Ramsey theory, Schur numbers, Rado numbers, restricted sums, Lean 4}}
+\begin{document}
+\paperhead{Exact two-colour Schur numbers with prescribed support}
+
+\begin{abstract}
+For every \(k\ge m\ge3\) we determine the first interval on which every two-colouring forces a monochromatic sum of \(k\) positive integers with exactly \(m\) distinct summands. Allowing at least \(m\) distinct summands gives the same threshold and the same extremal colourings. We obtain a formula with one square root for the least \(k\) from which Gaiser's polynomial is exact, answering his Open Question 6.4. We classify all extremal colourings. In the range of Sun's uniqueness conjecture the only exception is \((k,m)=(92,79)\). On the diagonal the two-colour weak Schur number is asymptotic to \(9k^3/16\). The discrete results are accompanied by Lean 4 proofs.
+\end{abstract}
+
+\section{Statements and background}
+Write \([n]=\{1,\ldots,n\}\). A solution in a two-colouring of \([n]\) consists of \(k\) positive integers and their sum, all of the same colour,
+\[
+                         x_1+\cdots+x_k=y\le n.
+\]
+Its \emph{support} is the set of values among the summands. Write \(S(k,m)\) and \(S_{\ge}(k,m)\) for the least \(n\) forcing a solution of support size exactly \(m\) and at least \(m\), respectively. Since \(y>x_i\) for every \(i\), the number of distinct values in the full equation is one larger. This is the convention of Gaiser [3, p.~2]. Section 9 discusses the alternative indexing on p.~12.
+
+Gaiser [3] proved a polynomial lower bound \(G\) that is exact for each fixed \(m\) once \(k\) is sufficiently large. Sun [4, Theorems 3, 18, 25 and 29] reports the first such \(k\) for \(3\le m\le20\), and determines its growth up to an additive constant. Sun's three-block construction [4, Proposition 19] is a second lower bound. We show that off the diagonal these two constructions suffice for every pair, as asked in [4, \S10, items 1 and 2]. On the diagonal we also need the construction of Ahmed, Boza, Revuelta and Sanz [1].
+
+\textbf{Proof idea.} In any avoiding colouring, a monochromatic list of inputs forces its sum to take the other colour. We use two lists with a common final sum. If both routes fit in the interval, reflection restricts the initial segment and a pair of translations forces a contradiction. When a route leaves the interval, an interval lemma for sums with missing values leaves only the extremal block patterns. Related interval, closure and parity arguments occur in Sun [4, Lemmas 13 and 16 and Proposition 15].
+
+\subsection*{Methodology and use of AI}
+Onur E\c{s}er directed this investigation as a follow-up to his six-colour Schur construction [5]. \mbox{OpenAI Codex} played a substantial role in finding the results, developing the proofs, implementing the algorithms and Lean formalization, checking the computations, searching the literature and drafting this text. The final manuscript and the formal proofs concerning Sun's conjecture were prepared with GPT-6.3-Astra in Codex. Section 12 links the code and proof data and describes the checks. This preprint has not undergone peer review.
+
+\newpage
+\subsection*{The exact threshold}
+Throughout let \(k\ge m\ge3\). For \(0\le t<m\) put
+\[
+ r=k-m,\qquad H=\binom m2,\qquad U_t=H+k(t+1),
+\]
+\vspace{-8pt}
+\[
+ \begin{aligned}
+ G&=k^2+(H+1)k+m(m-2),& E&=1+\frac{(m-1)m(m+5)}{2},\\
+ A_t&=H+(m-1)t+r(t+1),&
+ F_t&=m(2m-1)+(m-1-t)A_t+r(t+2).
+ \end{aligned}
+\]
+Equivalently, by expanding both sides,
+\[
+                 F_t=r+\binom{t+1}2+(m-t)U_t+\binom{m-t}2 .
+\]
+For \(1\le t<m\) this is Sun's \(V_3\) with \(j=t,\ \ell=m,\ e=r\) [4]. We use \(t=0\) only in intermediate estimates.
+
+\textbf{Theorem 1 (exact values).} Both \(S(k,m)\) and \(S_{\ge}(k,m)\) equal
+\[
+ N=\begin{cases}
+ G & k=m\in\{3,4\},\\[2pt]
+ \max\{E,\max_{1\le t<m}F_t\} & k=m\ge5,\\[2pt]
+ \max\{G,\max_{1\le t<m}F_t\} & k>m.
+ \end{cases}
+\]
+For the inner maximum choose the integer in \([1,m-1]\) nearest to
+\(
+ (m-1)(2k-m-2)/(4(k-1)).
+\)
+Either choice works at a tie. In particular the weak Schur number \(W_k=WS_k(2)=S(k,k)\), in the first-forcing convention of [1, 2], satisfies for \(k\ge5\)
+\[
+ W_k=1+\frac{k-1}{2}\left(k(k+5)+\max\left\{0,\left\lfloor\frac{(k-10)^2}{8}\right\rfloor-10\right\}\right).
+\]
+Thus \(W_k\sim9k^3/16\), matching the leading term of Sun's lower bound [4, Corollary 20].
+
+\subsection*{When the polynomial becomes exact}
+\textbf{Theorem 2 (Gaiser [3, Open Question 6.4]).} For either support condition the threshold equals \(G\) if and only if \(k\ge K(m)\). We have \(K(3)=3,\ K(4)=4\). For \(m\ge3\), set
+\[
+ x=m-3,\qquad C(m)=\left\lfloor\frac{126(m+2)}{m+17}\right\rfloor .
+\]
+For \(m\ge5\) we have
+\[
+ \boxed{\displaystyle K(m)=\max\left\{m+1,\ 1+\left\lfloor\frac{x+\sqrt{2x^2+C(m)}}2\right\rfloor\right\}.}
+\]
+For all \(m\ge390\) this simplifies to \(1+\lfloor(x+\sqrt{2x^2+124})/2\rfloor\). The simplification fails at \(389\). Integer square roots suffice. For example, \(K(19)=21,\ K(100)=118\) and \(K(10^6)=1\,207\,104\).
+
+Section 9 gives an alternative formula using a single comparison and no table of small cases. Section 10 obtains the radical by resolving the rounding at the vertex of the quadratic \(F_t-G\).
+
+\newpage
+\subsection*{All extremal colourings}
+\textbf{Theorem 3 (classification).} Here is the complete list of colourings of \([N-1]\) avoiding the sum, up to exchange of colours. The lists for exactly and at least \(m\) distinct inputs coincide. In the following descriptions intervals are inclusive. Unlisted points are red.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(k>m\), take the standard colouring with blue set \([U_0,kU_0+H-1]\) if \(G=N\). Also take \([1,t]\cup[U_t,N-1]\) for every \(1\le t<m\) such that \(F_t=N\).
+\item
+  For \(k=m\ge5\), take \(\{1\}\cup[U_1,F_1-1]\) if \(k\le19\). Also take \([1,t]\cup[U_t,N-1]\) for every integer \(t\) with \(k-4\le4t\le k\) if \(k\ge19\).
+\item
+  For \(k=m=3\), take \([6,20]\). For \(k=m=4\), take any one of \([10,45]\), \(\{2\}\cup[13,43]\), \([2,12]\cup[43,51]\).
+\end{itemize}
+
+Thus at most two possibilities occur except at \((4,4)\), where there are three. For \(k>m\) this follows from the strict concavity of \(F_t\) and the single joint optimum in Section 10. For \(k=m\ge5\) the colouring is unique except at \(19\) and the multiples of four from \(20\) onwards, each of which has two possibilities.
+
+\subsection*{An exception to Sun's uniqueness conjecture}
+Sun [4, Conjecture 12] asks whether Gaiser's standard colouring is unique up to colour exchange whenever \(k\ge\max\{m+1,K(m)\}\). Theorem 3 and the calculation in Section 10 give exactly one exception. At \(m=79\) we have \(K(m)=92\), and
+\[
+              S(92,79)=S_{\ge}(92,79)=298\,091.
+\]
+Here are both extremal colourings of \([298\,090]\). All intervals are inclusive.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Construction & Red positions & Blue positions\\
+\midrule
+Gaiser & \([1,3172]\cup[294997,298090]\) & \([3173,294996]\)\\
+Sun, \(t=22\) & \([23,5196]\) & \([1,22]\cup[5197,298090]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One can check avoidance directly. In the first row the smallest blue total is \(92\cdot3173+3081=294997\). Red inputs in the first interval have totals between \(3173\) and \(92\cdot3172-3081=288743\). Using even one red input from the last interval costs at least \(294997+3081+13=298091\).
+
+In the second row the smallest red total is \(92\cdot23+3081=5197\). At least \(57\) distinct blue inputs must come from the upper blue interval, so the minimum blue total is
+\[
+             13+\binom{23}{2}+57\cdot5197+\binom{57}{2}=298091 .
+\]
+The two colourings differ on whether \(1\) and \(23\) have the same colour. This survives a global colour swap. The check proves nonuniqueness once \(K(79)=92\) is known. It takes the full classification to rule out any further exceptions.
+
+\newpage
+
+\section{The constructions}\label{the-constructions}
+
+\textbf{An initial blue interval [4, Proposition 19].} Colour \([1,t]\) and \([U_t,F_t-1]\) blue and the intervening interval red. In any \(k\)-sum with at least \(m\) distinct inputs the minimum red total is at least \(U_t\). The least blue total is at least \(F_t\), by taking the \(m\) smallest distinct blues and using the \(r\) extra copies at 1. This proves the lower bound \(F_t\).
+
+\textbf{The standard construction.} For \(G\), put \(Z=kU_0+H\). Colour \([1,U_0-1]\) and \([Z,G-1]\) red and \([U_0,Z-1]\) blue. This is Gaiser's construction [3, §3]. Any blue total is at least \(Z\). Red totals from the first block lie between \(U_0\) and \(k(U_0-1)-H<Z\). A red total using the last block is at least \(Z+H+r=G\).
+
+\textbf{A final red interval.} For \(k=m\ge5\) use [1, Lemma 2.1]. Start with the construction for \(F_1\) and append a red interval \([F_1,E-1]\). Every blue total is at least \(F_1\). Red totals using the appended block are at least \(F_1+H+m-1=E\). Red totals restricted to the original red block are between \(U_1\) and \(m(U_1-1)-H\), which is smaller than \(F_1\) by \((m-1)(m-4)/2\).
+
+These arguments allow at least \(m\) distinct inputs. For the upper bound we will use exactly \(m\). Throughout an avoiding colouring, any legal monochromatic list of inputs with total in range forces the opposite colour at the total.
+
+\section{An interval with holes}\label{an-interval-with-holes}
+
+Suppose \(h\) points are deleted from \([L,R]\), of length at least \(j+4h\), where \(j\ge2\). The sums of \(j\) distinct survivors contain every integer in \[\left[j(L+h)+\binom j2,\ j(R-h)-\binom j2\right]. \tag{1}\]
+
+For \(j=2\), each target admits at least \(h+1\) disjoint pairs of distinct terms before deletion. For target \(z\) take the first members from \(\max(L,z-R)\) through \(\max(L,z-R)+h\) and their partners \(z-x\). At least one pair survives.
+
+For \(j>2\), take the smallest survivor \(L+i\) first. Apply (1) with \(j-1\) to the remaining interval above it, which has \(h-i\) holes and length at least \(j-1+4(h-i)\). On adding back \(L+i\) the left endpoint reached is \[jL+\binom j2+(j-1)h+i\ \le\ j(L+h)+\binom j2.\] The right endpoint reached is at least \(L+(j-1)(R-h)-\binom{j-1}2\). Starting instead with the largest survivor gives an interval reaching the required right endpoint and starting no later than \(R+(j-1)(L+h)+\binom{j-1}2\). The two intervals overlap because \[(j-2)(R-L)\ge(j-1)(j-2+2h).\] Substituting \(R-L\ge j-1+4h\) leaves a slack of at least \(2h(j-3)\).
+
+\textbf{Weighted form.} For \(j=m\ge3\) one may also use \(r\) extra copies of one of the selected inputs. If \[(m-2-r)(R-L)\ge(m-1)(m-2+2h), \tag{2}\] the guaranteed interval becomes \[[(m+r)(L+h)+H,\ (m+r)(R-h)-H]. \tag{3}\] Indeed, repeat the smallest survivor in the first argument and the largest in the second. The overlap condition loses at most \(r(R-L)\) because those two repeated values differ by at most \(R-L\). The two outside endpoints can move inwards by at most \(rh\) relative to adding \(rL\) or \(rR\). The inner endpoints now overlap by (2). The proof produces the required inputs.
+
+\section{Two translations}\label{two-translations}
+
+Take \(n\ge N-1\). Assume \(m\ge5\) for \(r=0\) and \(m\ge3\) for \(r>0\). Working in this range of \(n\) will also give the equality cases. Suppose that \([n]\) admits an avoiding colouring. Call a majority in \([2m-1]\) red. Let its first \(m\) points be \(p=p_1<\cdots<p_m\). Write \[s=p_{m-1},\qquad a=\sum_{i=1}^{m-1}p_i+rp,\qquad
+t=\#\{\text{blues in }[2m-1]\}.\] Then \(0\le t\le m-1\) and \(a\le A_t\), since \(p_i\le i+t\). For each of the \(m\) points \(x\) left after removing the first \(m-1\) reds, keep \(x\) if blue and take \(x+a\) if red. This gives \(m\) distinct blues. Indeed \(x\ge m\) for each translated input, \(a\ge H+r\ge m\), and \(2m-1+A_{m-1}\le n\) by the displayed bounds.
+
+Let \(q=q_1<\cdots<q_m=b\) be the first \(m\) blues in the whole colouring. Then \(b\ge2m\). Their weighted sum \(T\) satisfies \[T=\sum_{i=1}^m q_i+rq\le m(2m-1)+(m-1-t)a+r(p+q). \tag{4}\] This follows by summing the constructed blues, using \(\sum_{i<m}p_i=a-rp\). Here \(q\) is the first blue position, and the other \(m-1\) blue positions have weight one. In the diagonal case (4) immediately gives \(T\le F_t\), with the same polynomial at \(t=0\). Here \(F_0<E\).
+
+For \(r>0\), if \(q>m\) then the first \(m\) positions are red. Hence \(a=H+r\), \(p=1\), and \(q\le m+a\). By (4), \[T+a\le m(2m-1)+m(H+r)+r(1+H+r+m)=G.\] If \(q\le m\) then \(t\ge1\) and \(T\le F_t\). For \(q=1\) this follows from \(p\le t+1\). Otherwise \(p=1\) and \(a\le A_t-rt\). This saves at least the excess in \(r(p+q)\) because \((m-1-t)t\ge m-1-t\ge q-t-1\).
+
+\textbf{If \(T+a\le n\).} The blue sum \(T\) is red, and appending it to the red anchors forces \(T+a\) blue. Consequently \(b+a\) is red. Otherwise replacing \(b\) by \(b+a\) in the blue sum gives blue total \(T+a\). Set \(u=s-(m-1)\), the number of blues through \(s\). There are \(m-1-u\) blues in \((s,b)\). A red pair of distinct points in this interval summing to \(s+b\) would replace \(s\) by the pair in the red anchors and hit the red point \(b+a\). Every reflected pair therefore uses a blue, giving \[\left\lfloor\frac{b-s-1}{2}\right\rfloor\le m-1-u,\qquad b\le3m-1-u. \tag{5}\]
+
+For \(r>0\) we can improve this to \(b\le3m-2\). Otherwise \(b=3m-1\), \(s=m-1\) and the first \(m-1\) points are red. All \(m-1\) reflected pairs use exactly one blue and the centre \(2m-1\) is red. The point \(b-1\) is blue, since otherwise adjoining it to the anchors and moving one extra copy from 1 to 2 gives red total \(b+a\). Its partner \(m\) is therefore red. Now replace \(s\) by \(m\) and \(2m-1\) and move one extra copy from 1 to \(m\). The change in the total is \(m+(2m-1)-s+(m-1)=b\). This also gives red total \(b+a\).
+
+We next show that these short prefixes are impossible. Section 6 treats \(T+a>n\).
+
+\section{Why the short prefix is impossible}\label{why-the-short-prefix-is-impossible}
+
+Here is the main device. Suppose \(X\) is a red list and \(Y\) a blue list, each with \(k\) terms and support of size \(m\). Denote their totals by \(Z\) and \(V\). Suppose there are red and blue anchor lists \(A,B\) of length \(k-1\) and support size \(m-1\) such that \[Z+\operatorname{sum}(B)=V+\operatorname{sum}(A)\le n.\] Assume \(Z,V\) are larger than all anchors. Avoidance forces \(Z\) blue and \(V\) red. The left route forces the common endpoint red, while the right route forces it blue. This is impossible.
+
+\textbf{All inputs distinct.} If \(b>2m\), the prefix of length \(b\) has \(m\) blues and at least \(m+1\) reds. If \(b=2m\), include one more point and rename the majority red. In either case we have a prefix \([l]\) of length at most \(3m-1\), with \(m\) blues and at least \(m+1\) reds.
+
+For three distinct reds \(x,y,z\) in the prefix, \(v=x+y-z\) must be red whenever \(v\in[l]\). For if \(v\) were blue, take \(X\) to be \(m\) reds including \(x,y\) and omitting \(z\), and \(Y\) to be all \(m\) blues. For \(A\) replace \(x,y\) in \(X\) by \(z\) and for \(B\) remove \(v\) from \(Y\). The common endpoint is \(Z+V-v\). It fits, since the \(2m\) distinct chosen points have total at most \(4m^2-m\le E-1\). Both totals exceed \(l\) by \(m(m+1)/2>3m-1\).
+
+If two reds are adjacent, choose a third red away from that pair and both endpoints. Adding or subtracting the difference of the pair forces both neighbours of the third point red. Three consecutive reds now extend to the whole prefix by the same rule, a contradiction. Hence reds are separated. Since there are only \(m\) blues, the prefix must alternate, starting and ending in red.
+
+\textbf{With a repetition.} Now \(b\le3m-2\). Within the prefix \([b]\), consider any three consecutive positions with opposite-coloured endpoints. Write \(x\) for their centre, \(z\) for the endpoint matching it and \(y=2x-z\) for the other. Call the colour of \(x\) red within this argument. In this prefix choose \(m\) distinct reds \(D\) containing \(x,z\) and \(m\) distinct blues \(C\) containing \(y\). Take \[u=\min(D\setminus\{x\}),\qquad v=\min(C\setminus\{y,1\}).\] These choices exist and satisfy \(u\le2m\), \(2\le v\le2m+1\). Use the totals \[Z=\sum D+x+(r-1)u,\qquad V=\sum C+rv.\] In the red list remove both copies of \(x\) and add a copy of \(z\). In the blue list remove \(y\). Both operations decrease the total by \(y\) and leave valid anchor lists. Thus the common endpoint is \(Z+V-y\). Since \(x,v\ge2\), both totals exceed \(b\). The sum of the \(2m\) distinct inputs in the two supports is at most \(4m^2-3m\). The endpoint is at most \[4m^2-3m+1+2m(r-1)+(2m+1)r\le G.\] For the last inequality, twice the slack in this numerical bound is \[w(w^2+w(r-1)+5w+r+5)+2(r-1)(r-2)\qquad(w=m-3).\] This is nonnegative for integer \(r\ge1\). In fact the common endpoint is strictly below \(G\). If \(1\notin C\) then \(v\le2m\), saving at least one. If \(1\in C\), the union of the supports cannot consist of the largest \(2m\) points of \([3m-2]\), again saving at least one. Consequently every length-three window in the prefix has identical endpoint colours. Both colours occur, so the prefix alternates.
+
+\textbf{The two shifts commute.} In either case the first \(2m\) points alternate. Call odds red and evens blue. Take the first \(m-1\) odds and evens as anchors, with \(r\) extra copies of their smallest elements. Write their sums as \[A=(m-1)^2+r,\qquad B=m(m-1)+2r.\] There is also a red anchor list of sum \(A+2\). When \(r=0\) replace \(2m-3\) by \(2m-1\). When \(r>0\) move one extra copy from 1 to 3.
+
+For any \(i\ge2m\) the shifts by \(A\) and \(B\) give \(c(i+A+B)=c(i)\) whenever the endpoint fits. Indeed, start with the matching colour and then use the opposite one. The same holds with \(A+2\) in place of \(A\). Comparing \(i\) and \(i+2\) through their common endpoint gives equal colours whenever \(i+2+A+B\le n\).
+
+The sum \(L=m(m+1)+2r\) of the first \(m\) evens with \(r\) extra copies of 2 is even. Moreover \(L+A+B=3m^2-2m+1+5r\le n\), by \(n\ge E-1\) on the diagonal or \(n\ge G-1\) off it. All even points from \(2m\) through \(L\) are therefore blue. The sum defining \(L\) gives a contradiction.
+
+\section{When the second shift would leave the interval}\label{when-the-second-shift-would-leave-the-interval}
+
+Assume \(T+a>n\). First take \(r=0\). At \(t=0\) we have \(T+a\le G<E\). At \(t=1\) we have \(T+a\le F_1+A_1=E\). If \(T>n\) then \(T=F_t=N\), since \(T\le F_t\le N\) and \(n\ge N-1\). Thus only \(t\ge2\), \(T\le n\) still needs to be excluded, with the possible equality at \(t=1\) recorded for Section 7.
+
+For \(r>0\), if \(q>m\) then \(T+a\le G\). The only possibility is \(T+a=G=N=n+1\). Equality forces \(q=m+H+r=U_0\), since \(r>0\). Record this standard boundary case for Section 8.
+
+Otherwise \(q\le m\), \(1\le t\le m-1\) and \(T\le F_t\le N\). Thus \(F_t+A_t\ge G\). Twice the difference \(F_t+A_t-G\) is \[(m-1)t(m-2t)-r\big((m-t)^2+t^2+m-2\big)-2r^2. \tag{6}\] It decreases with \(r\), and at \(r=t\) equals \(-2t(m+t^2-1)\). Therefore \(r<t<m/2\). In particular \(m\ge7\), as for \(m\le6\) the only possible \(t\) is 2 and (6) is already negative at \(r=1\). If \(T>n\) we must have \(T=F_t=N=n+1\). Record this shifted boundary case too.
+
+In both cases we now have \(t\ge2\) and \(T\le n\). So \(T\) must be red. We show it is a legal red sum as well. The first \(m\) blues include \(t\) distinct points at most \(2m-1\) and \(m-t\) further points at most \(b\), whence \[T\le D(b)+rm,\quad
+D(b)=t(2m-1)-\binom t2+(m-t)b-\binom{m-t}2. \tag{7}\]
+
+\textbf{The last blue is far away.} In fact \(b>J=m^2/2+2m\). For \(r=0\), using \(a\le A_t\), the bound at \(b\le J\) gives \[T+a\le(m-t)J+t(4m-2-t)
+\le E-\frac{(m-2)(2m-9)}2<E.\] The middle expression decreases for \(t\ge2\). This contradicts \(T+a\ge N\). For \(r>0\), twice \(G-D(J)-rm-A_t\) equals \[m^2(t-1)-4mt-2m+2t^2+4t+r(m^2+m-2t)+2r^2.\] It is positive for \(m\ge7\), \(2\le t<m/2\), \(r\ge1\). For example, bound the term in \(r\) below by \(m^2\) and evaluate the remaining increasing expression at \(t=2\). This contradicts \(T+a\ge G\).
+
+\textbf{The intervening red sumset.} There are exactly \(h=m-1-t\) blue holes in \([2m,b-1]\). Its length exceeds \(m^2/2\), hence is at least \(m+4h\) for the parameters here, including \(m=5\). For \(r>0\), condition (2) holds since \(m-2-r\ge h\), \(m-2\le2h\) and \(b-1-2m\ge4(m-1)\).
+
+For the lower endpoint of (1) or (3) it suffices to bound \(T\) below by \(E-A_t\) on the diagonal and by \(G-A_t\) off it. After subtracting \((m+r)(2m+h)+H\) from these bounds, twice the respective differences are \[m^3-4m^2-m+2t+2,\] \[m^3-5m^2+2m+2t+r(m^2-3m+2)+2r^2.\] Both are positive in their stated ranges. For the upper endpoint subtract the right side of (7) from \((m+r)(b-1-h)-H\). The difference is \[t(b-2m+1)+t^2-m^2+r(b-2m+t)>0\] by \(b>J\) and \(t\ge2\). Thus the interval lemma provides a red representation of the red point \(T\), as required.
+
+This proves the upper bound at \(n=N\). For \(m=k=3,4\) we use the known values \(24,52\). For self-contained verification, the files \emph{Tiny.lean} and \emph{Small.lean} give finite proofs on 23 and 51 positions, with respectively 15 and 56 leaves after fixing the colour of 1. Each step is a binary colour split or a forced consequence of one sum. Exactly 1 and 3 leaves survive, respectively. Their full words are listed in Theorem 3. Separate interval checks certify these words, and a sum of each colour forbids either extension.
+
+\section{Equality when every input is distinct}\label{equality-when-every-input-is-distinct}
+
+Now let \(k=m\ge5\), \(n=N-1\). By Sections 4--6 the only surviving cases are
+
+\begin{itemize}
+\tightlist
+\item
+  \(t=1\), \(N=E\), \(T+a=E\), hence \(T=F_1\) and \(a=A_1\), or
+\item
+  \(t\ge2\) and \(T=F_t=N\).
+\end{itemize}
+
+In the latter case \(t\le m-2\), since \(F_{m-1}=m(2m-1)<E\). In both cases the coefficient of \(a\) in (4) is positive. Equality requires \(a=A_t\) and forces each \(p_i=i+t\) for \(i<m\). Thus the first \(t\) positions are blue. Equality also forces the set of blues constructed in Section 4 to be exactly the first \(m\) blues. In particular the next one after \(t\) is at least \(a+s+1=U_t\). Hence \([t+1,U_t-1]\) is entirely red.
+
+By (1) with no holes all points of \([U_t,M]\) within \([n]\) are blue, where \(M=m(U_t-1)-H\). If \(t\ge2\) this finishes the colouring, since \[2(M-F_t)=(t-2)m^2+2(m-1)t^2+(3m-2)t\ge0.\]
+
+For \(t=1\) we have \(F_1-M=(m-1)(m-4)/2\) and \(M\ge U_1+2m-1\). The blue point 1 together with \(m-1\) distinct blues from \([U_1,U_1+2m-1]\) represents every integer from \(F_1\) through \(E-1\) by (1). These points must be red. A red point strictly between \(M\) and \(F_1\) would, on adding the red anchors \(2,\ldots,m\) of sum \(H+m-1\), hit that red interval. The entire gap is therefore blue.
+
+To finish, on the diagonal write \(g=t(m-2-2t)-2(m-1)\). Direct expansion gives \[2(F_t-E)=(m-1)g,\qquad 8(g+10)=(m-10)^2-(m-2-4t)^2.\] The largest \(g\) equals \(\lfloor(m-10)^2/8\rfloor-10\) and occurs exactly at \(m-4\le4t\le m\). This follows by taking the closest multiple of 4 to \(m-2\). The maximum is negative through \(m=18\), zero at 19 and positive thereafter. This proves the compact formula and the diagonal part of Theorem 3.
+
+\section{Equality when repetitions are allowed}\label{equality-when-repetitions-are-allowed}
+
+Now \(k>m\) and \(n=N-1\). Only the standard and shifted boundary cases recorded in Section 6 remain.
+
+\textbf{Shifted case.} Here \(T=F_t=N\), \(r<t<m/2\) and \(m\ge7\). The coefficient \(m-1-t\) in (4) is positive. Equality requires \[p=t+1,\qquad \sum_{i<m}p_i=H+(m-1)t.\] Indeed, if \(q=1\) both bounds must be tight. If \(q>1\) then \(p=1\), which makes the second bound strict and adds a strict saving to the estimate in Section 4. Thus the first \(t\) positions are blue and the constructed blues are exactly the first \(m\) blues. The first one after \(t\) is at least \(s+1+a=U_t\). The interval \([t+1,U_t-1]\) is red.
+
+Apply (3) to this red interval with \(h=0\). Its endpoint difference is at least \(3(m-1)\) and \(3(m-2-r)\ge m-2\), so (2) holds. The entire interval from \(U_t\) to \(k(U_t-1)-H\) is a red sumset. The upper endpoint exceeds or equals \(F_t\). Indeed the difference at \(r=0\) is nonnegative by Section 7, and its increase from \(r=0\) is \[r\big((m+r+t)(t+1)+H-2\big)\ge0.\] This forces every remaining point blue.
+
+\textbf{Standard case.} Now \(G=N\) and \(q=U_0\). Write \(U=U_0\), \(Z=kU+H\) and \(a=H+r\), so \(U=m+a\), \(G=Z+a\). The first interval \([1,U-1]\) is red.
+
+For any monochromatic interval \([L,R]\) of length at least \(m\), take \(r+1\) copies of \(L\) and \(m-1\) distinct points above it. By (1) with no holes these totals fill \[[kL+H,\ kL+H+(m-1)(R-L-m+1)].\] Applying this first to \([1,U-1]\) forces blue throughout \([U,D]\), where \[D=U+(m-1)(a-1).\] We have \(U+m-1+a\le D<Z\) since \(a\ge m+1\). Applying the same observation to \([U,D]\) forces red throughout \([Z,Z+a-1]\).
+
+Suppose \(D<i<Z\) were red. Add \(i\) to the red list \(1,\ldots,m-1\) with \(r\) extra copies of 1. The total \(i+a\) is below \(Z+a\). Now move the repeated position one place at a time up to \(m-1\), and then slide the entire anchor list one place at a time until its last term is \(U-1\). These steps have size \(r\) and \(k-1\), both at most \(a\). The last total is \[i+H+(m-1)(U-m)+r(U-1)\ge Z.\] Indeed at \(i=D+1\) twice its excess over \(Z\) is \(m(m-1)(m-3)+2(m-2)(r-1)\). The totals cannot jump over \([Z,Z+a-1]\). We obtain a red sum at a red point. This rules out \(i\) and completes the classification.
+
+\section{A single comparison for Open Question 6.4}\label{a-single-comparison-for-open-question-6.4}
+
+For \(k=m+r\) set \(\Delta_t=F_t-G\). Direct expansion gives \[2\Delta_t=(m-1)(t(m-2-2t)-m)-r\big((m-t)^2+t^2+m+2t\big)-2r^2. \tag{8}\] For each fixed \(t\) this decreases strictly with \(r\ge0\). As a function of \(t\) it is a concave quadratic with the vertex in Section 1. For \(r\ge1\) Theorem 1 gives equality to \(G\) precisely when every \(\Delta_t\le0\). At \(r=0\) we have \(E-G=(m-1)(m-2)/2>0\) for \(m\ge5\). For \(m=3,4\) the diagonal is already exact at \(G\), and the maximum in (8) is negative at \(r=1\).
+
+\textbf{Locating the first success.} There is an alternative, entirely algebraic route to the onset requiring no finite check. Suppose \(m\ge5\), \(r\ge1\). Let \(u=m+r-1\), \(s=(m-1)(m+2r-2)\) and set \[D=s^2-8u\big(m(m-1)+rm(m+1)+2r^2\big).\] Completing the square in (8) gives \[16u\Delta_t=D-(s-4ut)^2.\] For the closest integer \(v\) to \(s/(4u)\) we have \(1\le v<m\) and \(|s-4uv|\le2u\).
+
+Put \(P_j=(m+2r+j)^2-2(m-3)^2\). The two estimates below control all rounding errors.
+
+\begin{itemize}
+\item
+  If \(P_3\le0\), then \(D>4u^2\), so \(\Delta_v>0\). In fact \[D-4u^2=-(m^2+4m+4r-16)P_3+R,\] \[R=104m^2-336m+r(84m-228)+144>0.\]
+\item
+  If \(P_1\ge0\), then \(\Delta_v\le0\). Otherwise (6) gives \(r<v<m/2\), so \(m^2-20r+12>0\). But \[D=-(m^2-20r+12)P_1-Q,\] \[Q=m(112r^2+196r-148)+96r^3+12r^2-380r+200>0.\] Indeed replacing \(m\) by 3 in \(Q\) still gives a positive quantity. This contradicts \(D>0\).
+\end{itemize}
+
+Put \(L=\max\{m+1,1+\lfloor(1+\sqrt{2})(m-3)/2\rfloor\}\). At \(k=L-1\) either \(k=m\) or \(P_3\le0\), so the polynomial fails. At \(k=L+1\) we have \(P_1\ge0\), so it succeeds. Thus \(K(m)=L+1\) when \(F_v>G\) at \(k=L\), and \(K(m)=L\) otherwise. It follows immediately that \[K(m)=\frac{1+\sqrt2}{2}(m-3)+O(1),\qquad
+\lim_{m\to\infty}\frac{K(m)}m=\frac{1+\sqrt2}{2}.\] This recovers the asymptotic of Sun [4, Theorem 18].
+
+\textbf{Index convention.} As noted by Sun [4, \S10, item 4], who credits the Pith review, the two conventions for the relaxed problem in [3] differ by one. Gaiser [3, introduction and Corollary 6.3] treats at least \(m\) distinct inputs as at least \(m+1\) distinct values in the equation. The definition printed immediately before that corollary reads at least \(m\) distinct values in the equation. The literal reading gives \(S_{\ge}(k,m-1)\). For \(m\ge4\) the shifted polynomial applies from \(\max\{m,K(m-1)\}\). For \(m=3\) the value is \(k^2+2k\) by [3, Theorem 1.1] and the standard construction in Section 2 with two distinct inputs. The shift reduces \(G\) by \((m-1)k+2m-3>0\), so the unshifted polynomial is never eventually exact in this reading.
+
+\section{A single radical and a unique intersection}\label{a-single-radical-and-a-unique-intersection}
+
+Let \(r\ge1\), \(m\ge3\) and keep \(\Delta_t,u,s,D\) from Section 9. Write \[x=m-3,\qquad y=2k-m+3=x+2r+6,\qquad p=y^2-2x^2.\] The key is that \(x,y\) have the same parity. If they are even then \(p\) is a multiple of four. If they are odd then \(p\equiv7\pmod8\). Thus \textbf{neither 125 nor 126 is possible}. We prove \[\max_t\Delta_t>0\ \Longleftrightarrow\ p\le C(m). \tag{9}\] For \(m\ge390\) we can replace \(C(m)\) by 124. A zero maximum occurs only at \(m=79\), \(r=13\).
+
+\textbf{The large range.} Let \(m\ge928\). Then \(124\le C(m)<126\), so both tests agree. For \(p\le126\) we have \(200y\le283x\) by squaring and using \(x\ge925\). Consider the integer \(t=x-\lceil y/2\rceil\). We may evaluate at any integer since the unrestricted maximum of (8) is attained at an admissible one.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(y\) is even, \(p\le124\). Direct substitution in (8) yields \[8\Delta_t=24x+20y+48-(y-x+4)p\ge148x-104y-448>0.\]
+\item
+  If \(y\) is odd, \(p\le119\). Instead \[8\Delta_t=25x+19y+70-(y-x+6)p\ge144x-100y-644>0.\]
+\end{itemize}
+
+At \(p=127\) both numbers must be odd. The same choice \(t=x-(y+1)/2\) satisfies \(s-4ut=y+115<2u=x+y-2\), so it is the unique maximizer. Now \(8\Delta_t=152x-108y-692<0\) since \(y^2>2x^2\).
+
+If \(p\ge128\), even the continuous maximum is negative. Expansion gives \[D=65x^2+44xy+20x+8y+4-(x^2+8x+2y-8)p.\] Use \(44xy\le31x^2+16y^2\), which follows by squaring \(8y-11x\). Replacing \(y^2\) by \(2x^2+p\) gives \[D\le128x^2+20x+8y+4-(x^2+8x+2y-24)p<0.\] This proves the two strict signs throughout the large range.
+
+\textbf{The finite range.} We supply the entire check as an integer certificate in \repo{proofs/WeakSchur/Contact.lean}{\texttt{Contact.lean}}. The largest gap \(\max_t\Delta_t\) is strictly decreasing in \(r\) by (8), whereas \(p\) is strictly increasing. Only the two integers straddling the change of sign are needed for each of 925 rows. Here is the full test, with \(p(r)\) and \(M(r)\) denoting the norm above and \(\Delta_v\) at the nearest vertex for that row.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(3\le m\le927\) take \(h=\max\{1,1+\lfloor(207m-3600)/1000\rfloor\}\). If \(p(h)\le C(m)\) increment \(h\) once. This is just a guess which the next two steps check.
+\item
+  Check \(p(h)>C(m)\) and \(M(h)<0\), with exactly one exception to strict negativity, \(M(13)=0\) at \(m=79\). If \(h>1\), check \(p(h-1)\le C(m)\) and \(M(h-1)>0\).
+\item
+  For \(m\ge390\) check the same two inequalities on \(p\) with 124 in place of \(C(m)\).
+\end{enumerate}
+
+The kernel evaluates these integer assertions. Here is how one finds \(C(m)\). Each row requires \(p(h-1)\le C(m)<p(h)\), dropping the left inequality at \(h=1\). Fit \(126-A/(m+B)\) to these finite intervals with \(B=17\). Taking \(A=1890\) works, and rounding down preserves the inequalities. This interpolation need not be unique. The two checked signs and monotonicity certify (9) for every \(r\), including the untested values. At the unique contact, \(G=298091\) and \(\Delta_t=(t-22)(13-91(t-22))\), so only \(t=22\) attains the maximum. The standard blue interval is \([3173,294996]\). The other blue set is \([1,22]\cup[5197,298090]\).
+
+For \(m\ge5\) the diagonal fails at \(G\). By (9) the first success off the diagonal is the first \(k\ge m+1\) with \(2k-x>\sqrt{2x^2+C(m)}\). This is Theorem 2. For \(m\ge390\) the maximum with \(m+1\) is redundant. At 389 the constant 124 gives 467 whereas the exact value is 466.
+
+\section{Numerical illustrations}\label{numerical-illustrations}
+
+The following examples distinguish the value of a threshold from the structure of its extremal colourings. Sun [4, Theorems 3 and 25 and Corollary 20] already reports the first two values and the third lower bound.
+
+\textbf{Eight summands.} For \(m=k=8\), the unique avoiding word through 364, normalized to start blue, is blue at 1, red from 2 to 43, blue from 44 to 329 and red from 330 to 364. A red 365 equals \(2+3+4+5+6+7+8+330\). A blue 365 equals \(1+44+45+46+47+48+49+85\). These two sums settle the last position once Theorem 3 has excluded all other prefixes.
+
+\textbf{One repetition.} For \(k=20,m=19\), the polynomial \(G=4163\) is short by 18. Take blue \(1,\ldots,5\), red \(6,\ldots,290\), then blue \(291,\ldots,4180\). The red minimum is \(6+(6+\cdots+24)=291\). The blue minimum is \(1+(1+\cdots+5)+(291+\cdots+304)=4181\). At \(k=21,m=19\) the polynomial gives the exact answer \(4376\), and it remains exact for all larger \(k\). Thus \(K(19)=21\). The other extremizer for \((20,19)\) is blue on \([1,4]\cup[271,4180]\). The second minimum is \(1+(1+\cdots+4)+(271+\cdots+285)=4181\).
+
+\textbf{Twenty summands.} At \(m=k=20\), Ahmed et al.\ [1] give \(E=4751\). Sun [4] raises the lower bound to \(4770\). Theorem 1 gives the matching upper bound, and Theorem 3 leaves precisely two extremal colourings up to exchange. Both optimal words have a blue prefix, of length 4 or 5, with the second blue interval starting at 290 or 310 respectively. The twenty red terms from 229 through 248 sum to 4770 in either word. The least blue sum is also 4770 in each.
+
+
+\textbf{When the three-block family wins.} For \(k>m\), Theorem 1 shows that if \(\max_t F_t>G\), then a maximizing three-block colouring is extremal [4, \S10, item 3]. The restriction \(k>m\) matters. For \(k=m=13\), direct substitution gives
+\[
+          G=1339<\max_{1\le t<13} F_t=1351<E=1405.
+\]
+Here the construction with a final red interval is strictly better.
+
+\newpage
+\section{Verification and reproducibility}
+The \href{https://github.com/Hephaestus-Zero/schur-thresholds/releases/tag/v1}{versioned research package} includes the source of this paper, the formal development, an exported proof, and the code for the companion note \emph{Finding monochromatic sums with few colour queries}. All claims in this paper are independent of the adaptive search program and of the six-colour example that motivated the investigation.
+
+\textbf{Formal statements.} In \repo{proofs/WeakSchur/Mass.lean}{\texttt{Mass.lean}}, a positive input multiplicity is assigned to each element of a finite support. Their sum is \(k\). The flag \texttt{strict} means exactly \(m\) when true and at least \(m\) otherwise. In Lean, \texttt{K m} denotes \(H\), and \texttt{onset m} denotes \(K(m)\). The public theorems listed in \repo{proofs/WeakSchur.lean}{\texttt{WeakSchur.lean}} include the following statements. Names in the last five rows lie in the namespace \texttt{WeakSchur.Repeat}.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.39\linewidth}p{.55\linewidth}@{}}
+\toprule
+Claim & Entry points\\
+\midrule
+Distinct summands & \texttt{compact\_formula}, \texttt{extremal\_iff}\\
+Two small diagonals & \texttt{Tiny.rigid\_three}, \texttt{Tiny.rigid\_four}\\
+General thresholds & \texttt{exact\_off\_diagonal}, \texttt{large\_diagonal}, \texttt{small\_diagonal}\\
+Classification and equality & \texttt{extremal\_iff}, \texttt{joint\_optimum}\\
+Onset and minimality & \texttt{gaiser\_6\_4}, \texttt{polynomial\_iff}, \texttt{fast\_onset}\\
+Integer radical and cutoff & \texttt{radical\_onset}, \texttt{simple\_onset}, \texttt{sharp\_390}\\
+Sun's Conjecture 12 & \texttt{sun\_counterexample}, \texttt{sun\_unique\_iff}, \texttt{sun\_conjecture\_12\_false}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Checks.} The sources were compiled with Lean 4.36.0 and pinned Mathlib dependencies. We replayed 37 selected theorems and their dependencies (7844 declarations) with the Lean kernel and the independent Rust checker Nanoda. The permitted axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The real limits are immediate consequences of the integer formulas. The asymptotic arguments and the algorithmic complexity analysis are outside the formal proof. Neither kernel checks that an informal formulation matches its encoding.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begingroup\small
+\newcommand{\bentry}[2]{\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}#2\par}
+\bentry{1}{T. Ahmed, L. Boza, M. P. Revuelta and M. I. Sanz. \href{https://doi.org/10.1007/s11139-023-00760-y}{Exact values and lower bounds on the \(n\)-color weak Schur numbers for \(n=2,3\)}. \emph{The Ramanujan Journal} \textbf{62} (2023), 347--363. Lemma 2.1 and Table 4.}
+\bentry{2}{OEIS Foundation Inc. \href{https://oeis.org/A365190}{A365190, The weak Schur numbers for 2-coloring}. \emph{The On-Line Encyclopedia of Integer Sequences}, accessed 12 December 2026.}
+\bentry{3}{C. Gaiser. \href{https://arxiv.org/abs/2608.08789v1}{Restricted generalized Schur numbers}. arXiv:2608.08789v1 (2026). Theorem 1.1, Corollary 6.3 and \href{https://arxiv.org/pdf/2608.08789v1\#page=12}{Open Question 6.4}.}
+\bentry{4}{P. Sun. \href{https://doi.org/10.5281/zenodo.24050500}{On two open questions of Gaiser on restricted generalized Schur numbers}. Preprint v1.3, 8 November 2026. \href{https://github.com/PYCSON/restricted-schur-proofs/tree/v1.3.0}{Manuscript and certificates}. See Conjecture 12, Proposition 19, Corollary 20, Theorems 25 and 29, and \S10.}
+\bentry{5}{O. E\c{s}er. \href{https://github.com/Hephaestus-Zero/schur-545/releases/tag/v1}{A six-colour Schur partition of \(\{1,\ldots,545\}\)}. Preprint v1 (2026).}
+\endgroup
+\end{document}
