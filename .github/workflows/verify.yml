@@ -1,0 +1,53 @@
+name: Verify Proofs & Artifacts
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-artifacts:
+    name: SHA-256, finite checks & unit suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify immutable v1 digests (SHA256SUMS)
+        run: sha256sum --check SHA256SUMS
+      - name: Run CLI examples, 925-row onset audit, 545 prefix check & 19 unit tests
+        run: |
+          python3 -B scripts/demo.py 92 79 --formula
+          python3 -B scripts/demo.py 20 19 --last red
+          python3 -B scripts/demo.py 1000000000000 8 --last red
+          python3 -B scripts/check_onset.py
+          python3 -B scripts/analyse545.py
+          python3 -B -m unittest discover -s tests -v
+
+  verify-kernel-replay:
+    name: Lean 4.36.0 & Nanoda kernel replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay 37 exported theorems (7,844 declarations)
+        run: |
+          LEAN_BIN="$(lean --print-prefix)/bin"
+          ls -la "$LEAN_BIN"
+          if [ -x "$LEAN_BIN/nanoda_bin" ]; then
+            python3 -B scripts/verify_lean.py --replay --nanoda
+          else
+            python3 -B scripts/verify_lean.py --replay
+          fi
